@@ -1,0 +1,13 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>icons/logo.svg</file>
+        <file>hardware_tiers.json</file>
+        <file>images/welcome_laptop.jpg</file>
+        <file>images/welcome_desktop.jpg</file>
+        <file>i18n/laptopcheck_fr.qm</file>
+        <file>i18n/laptopcheck_ar.qm</file>
+        <file>i18n/laptopcheck_pt.qm</file>
+        <file>i18n/laptopcheck_pl.qm</file>
+    </qresource>
+</RCC>

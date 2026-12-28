@@ -1,0 +1,3149 @@
+Speakers and microphone
+␞
+Speakers play sound; the microphone records voice. Crackle, a quiet channel, or a dead mic are often noticed too late.
+␞
+Sound matters for calls and media. Speaker repair on a laptop is awkward and not always possible.
+␞
+Unplug headphones to test built-in speakers.
+␞
+Open Windows sound settings: right-click the speaker icon → Sound settings.
+␞
+Press Test on the output device and listen to left and right channels.
+␞
+Raise volume gradually. There should be no crackling, buzz, or heavy distortion.
+␞
+Open Voice Recorder or microphone settings and say a few phrases.
+␞
+Play back the recording: speech should be clear without constant hiss.
+␞
+Both channels clean, microphone records speech
+␞
+Good manual check result.
+␞
+Quiet sound, light noise
+␞
+Needs attention: settings, driver, or wear.
+␞
+No sound, crackle, silent mic
+␞
+Audio system problem.
+␞
+Detecting a device does not replace listening. The app cannot hear crackle or a dead channel.
+␞
+Only audio device presence is checked automatically. Playback and recording require you.
+␞
+Windows audio devices will be read.
+␞
+Describe how speakers and microphone sound.
+␞
+Audio devices
+␞
+Not found
+␞
+Windows did not return Win32_SoundDevice.
+␞
+yes
+␞
+no
+␞
+Device %1
+␞
+Device %1: status
+␞
+Device %1: code
+␞
+Device error
+␞
+Devices detected. Sound quality must be checked by ear — the app does not substitute listening.
+␞
+Sound problem noted
+␞
+Auto-detection does not override a defect you heard.
+␞
+No audio devices found
+␞
+Audio cannot be considered healthy without devices and listening.
+␞
+Audio device error
+␞
+Device Manager reports an error code.
+␞
+Sound OK by listening
+␞
+Devices found; you noted normal sound. This is a manual assessment.
+␞
+Audio devices found, listening not done
+␞
+Devices found: %1. Crackle, channel balance, and microphone were not checked automatically.
+␞
+Webcam
+␞
+The camera is used for video calls. Check image, focus, shutter, and Windows camera access.
+␞
+A dead camera is often the shutter, disable key, or driver. Sort this out before buying.
+␞
+Open the camera shutter if there is one.
+␞
+Press Win, type Camera, and open the app.
+␞
+Allow access if Windows asks.
+␞
+Confirm the image is live, not oddly flipped, and without strong bands.
+␞
+Cover the camera with your palm and confirm the picture darkens.
+␞
+If the camera will not open, check Device Manager and the camera disable key.
+␞
+Camera shows live image
+␞
+Dark image or access denied
+␞
+First check shutter, permissions, and camera key.
+␞
+Camera not detected
+␞
+A problem if the seller claimed a working camera.
+␞
+Detecting a camera in Windows does not prove a live image. Open the Camera app.
+␞
+LaptopCheck does not capture a frame or judge sharpness automatically.
+␞
+Camera/Image class devices will be read if Windows exposes them.
+␞
+Describe whether the camera opened and what the image looked like.
+␞
+Camera
+␞
+Not found in PnP
+␞
+No camera device found. Shutter, driver, or missing module.
+␞
+Cameras found
+␞
+Camera %1
+␞
+Camera detected by the system. Live image must be checked manually.
+␞
+Camera showed no image
+␞
+Your entry says the camera does not work even if a device exists.
+␞
+Camera not identified
+␞
+Windows did not show a camera device. Health cannot be claimed.
+␞
+Camera shows image by inspection
+␞
+Device found; you confirmed picture. Sensor quality was not measured automatically.
+␞
+Camera found, picture not verified
+␞
+Devices detected: %1. Open the Camera app.
+␞
+Laptop battery
+␞
+The battery stores energy and lets you work away from an outlet. 
+␞
+Before buying, separate current charge, charge limit, and estimated wear. 
+␞
+Connect the charger and confirm the power indicator responds.
+␞
+Press "Collect metrics automatically".
+␞
+Compare Design Capacity and Full Charge Capacity. Wear is calculated only from them.
+␞
+Do not treat 70–80% charge as wear: it may be the charge limit.
+␞
+If Design Capacity and Full Charge Capacity are missing, run powercfg /batteryreport in Windows Terminal.
+␞
+In the HTML report find DESIGN CAPACITY and FULL CHARGE CAPACITY. Cycle Count, if present, is from the report too. Charge limit is not listed there.
+␞
+If the charge limit is known from BIOS or the manufacturer's utility, enter it manually in settings. Such entries are USER_REPORTED.
+␞
+Wear 0–20%
+␞
+Guide for good condition by capacity. Do not confuse with charge limit.
+␞
+Wear 21–50%
+␞
+Noticeable wear. This is not battery failure and not caused by charge limit.
+␞
+Wear over 50%
+␞
+Heavy wear. Replacement is likely. This is from capacities, not current charge percent.
+␞
+No Design Capacity or Full Charge Capacity
+␞
+INSUFFICIENT_DATA. Missing data is not a fault.
+␞
+Battery Wear (%) = (1 − Full Charge Capacity / Design Capacity) × 100. 
+␞
+Windows Battery API and GetSystemPowerStatus do not expose Charge Limit. 
+␞
+The app reads charge, power, Design Capacity, and Full Charge Capacity. 
+␞
+Enter Design Capacity and Full Charge Capacity in mWh from the battery report. 
+␞
+Battery detected
+␞
+Yes
+␞
+No
+␞
+Current charge
+␞
+The system did not report charge percent
+␞
+Charge limit
+␞
+Charge limit trust
+␞
+On AC power
+␞
+Design capacity
+␞
+Unavailable via WMI and powercfg
+␞
+Full Charge Capacity
+␞
+Wear formula
+␞
+Estimated wear
+␞
+Remaining capacity
+␞
+Battery condition
+␞
+Charge cycles
+␞
+Counter is 0 or unavailable — value is not substituted
+␞
+powercfg and charge limit
+␞
+Battery Report does not contain Charge Limit. 
+␞
+Design Capacity source
+␞
+Full Charge Capacity source
+␞
+Primary capacity source
+␞
+Design WMI vs powercfg check
+␞
+match
+␞
+mismatch %1 vs %2
+␞
+Full WMI vs powercfg check
+␞
+Battery name
+␞
+Status
+␞
+About charge limit
+␞
+System power information was read. Wear is calculated only with valid Design Capacity and Full Charge Capacity. 
+␞
+Could not confirm a battery is present. On a laptop, check the battery and powercfg report separately.
+␞
+Battery not detected by the system
+␞
+Windows does not report a battery. On a laptop, verify charging and the powercfg report manually.
+␞
+Check whether the battery appears in powercfg /batteryreport.
+␞
+Battery wear about 0%
+␞
+Battery condition is normal
+␞
+Noticeable battery wear
+␞
+Heavy battery wear
+␞
+Insufficient wear data
+␞
+Run powercfg /batteryreport and enter Design Capacity and Full Charge Capacity.
+␞
+Do not treat 70–80% charge as proof of wear.
+␞
+Compare capacities with the battery report. Charge limit is not subtracted from 100% and is not called wear.
+␞
+Could not determine the charge limit automatically. 
+␞
+Estimated wear is about 0%. The charge limit is not included in this calculation.
+␞
+Estimated wear is about %1%. This is the ratio of Design Capacity and Full Charge Capacity, 
+␞
+Estimated wear is about %1%. Battery life is already worse than a new battery. 
+␞
+Estimated wear is about %1%. Battery replacement is likely. 
+␞
+Maximum charge limit is enabled. It is not a fault of the battery.
+␞
+Charge limit reported by the user (%1). This is USER_REPORTED, not VERIFIED. 
+␞
+Charge limit obtained from %1. 
+␞
+system interface
+␞
+Not determined
+␞
+Insufficient wear data: no Design Capacity and Full Charge Capacity. 
+␞
+Insufficient wear data: no Design Capacity. 
+␞
+Insufficient wear data: no Full Charge Capacity. 
+␞
+Capacities were read but values look implausible (Design %1 mWh, Full %2 mWh). 
+␞
+Full Charge Capacity is above Design Capacity (%1 > %2 mWh). 
+␞
+Full Charge Capacity (%1 mWh) is close to the %2% limit of Design Capacity. 
+␞
+Estimated wear from Design/Full Charge: %1%. 
+␞
+Wear is calculated from capacities, not from charge stopping at %1%.
+␞
+Current charge %1% matches the charge limit and is not used as wear.
+␞
+Current charge: %1%.
+␞
+Current charge: could not be determined.
+␞
+Charge limit: %1.
+␞
+Limit source: USER_REPORTED.
+␞
+Limit source: DETECTED (%1).
+␞
+Design capacity: %1 mWh.
+␞
+Design capacity: could not be determined.
+␞
+Full Charge Capacity: %1 mWh.
+␞
+Full Charge Capacity: could not be determined.
+␞
+Estimated wear: not separated from charge limit.
+␞
+Estimated wear: %1%.
+␞
+Estimated wear: insufficient data.
+␞
+Battery condition: %1.
+␞
+Good condition
+␞
+Needs attention
+␞
+Problem found
+␞
+Insufficient data
+␞
+Not checked
+␞
+Check error
+␞
+Manual check required
+␞
+No obvious issues in the collected data. This is not a guarantee of hidden defects.
+␞
+Signs of wear or deviation. Worth clarifying before you buy.
+␞
+Clear faults or serious deviations were found.
+␞
+Not enough data for a reliable rating on this item. This is not a confirmed fault.
+␞
+This check was not run. That is not a fault and does not lower the overall score as a defect.
+␞
+Data could not be collected due to a technical error. This is not a verdict on the component.
+␞
+The component was only detected automatically. User verification is needed.
+␞
+Good
+␞
+Medium
+␞
+Bad
+␞
+No serious faults in the data that was checked. Untested items and missing optional sensors are not treated as faults.
+␞
+Confirmed notes or wear worth considering before purchase. This is not the same as a critical fault.
+␞
+Confirmed serious faults were found. Minor notes and missing data alone do not land here.
+␞
+confirmed
+␞
+suspected
+␞
+not a fault
+␞
+Match
+␞
+Mismatch
+␞
+Not specified
+␞
+Could not verify
+␞
+Info
+␞
+Warning
+␞
+Critical
+␞
+Automatic
+␞
+Manual
+␞
+Automatic and manual
+␞
+Interactive check
+␞
+%1 B
+␞
+%1 KB
+␞
+%1 MB
+␞
+%1 GB
+␞
+%1 TB
+␞
+What are we checking?
+␞
+What do you need to do?
+␞
+What counts as a good result?
+␞
+Collecting results
+␞
+Analysis
+␞
+Continue
+␞
+Processor
+␞
+The processor runs computations. It affects system speed, heat, and stability under load.
+␞
+Before buying, confirm the advertised model is installed, the system sees the cores, and Windows does not report a device error. 
+␞
+Press "Start check" or collect metrics automatically in this section.
+␞
+Compare model, core count, and thread count with the listing.
+␞
+Current frequency at idle is usually below maximum — normal power saving, not a fault.
+␞
+If Windows reports a processor device error, resolve it before buying.
+␞
+LaptopCheck does not run a stress test: it can be risky on someone else's laptop.
+␞
+Windows Status OK and device error code 0
+␞
+The system considers the processor working. This is not a load test.
+␞
+Model and frequencies read, device status unknown
+␞
+Identified but device state is insufficient.
+␞
+Status Error/Degraded or ConfigManagerErrorCode ≠ 0
+␞
+Windows reports a device problem.
+␞
+Current frequency vs base/max is for reference only. 
+␞
+Temperature and stability under load are not measured here. 
+␞
+Model, cores, threads, frequencies, and Windows device status will be read.
+␞
+Note whether the model matches the listing and whether there were shutdowns.
+␞
+Model
+␞
+Could not determine
+␞
+Cores
+␞
+Threads
+␞
+Base frequency
+␞
+Unavailable
+␞
+Current frequency
+␞
+Maximum available frequency
+␞
+Load at check time
+␞
+Windows status
+␞
+Not reported
+␞
+Device error code
+␞
+Processor information was read from Windows. No load test was run.
+␞
+Processor not identified
+␞
+Windows did not return a processor model.
+␞
+Windows reports a processor problem
+␞
+Model: %1. Status: %2, device code: %3.
+␞
+none
+␞
+Check Device Manager before buying.
+␞
+Processor appears working
+␞
+Model: %1. Windows Status = OK, device error code 0. 
+␞
+Compare the model with the listing. Stability under load was not tested separately.
+␞
+Processor identified, no device status
+␞
+Model: %1. Specs were read but Windows did not give a clear Status. 
+␞
+Unknown verification section.
+␞
+Section not found
+␞
+Collecting Windows information…
+␞
+Unknown error while collecting Windows information.
+␞
+Module not found.
+␞
+Technical error during section analysis.
+␞
+Completed checks show no obvious technical problems. This is not a statement about whether the device is new.
+␞
+There are points that require attention before making a purchase.
+␞
+Technical problems or damage have been detected.
+␞
+Some checks did not provide enough data. Missing data alone is not a fault.
+␞
+Inspections have not yet been carried out.
+␞
+Some of the automatic checks ended with a technical error.
+␞
+Some checks require user involvement.
+␞
+Automatic collection is not run for this section. 
+␞
+Manual observations recorded
+␞
+No automatic verdict is available. Your notes were saved. 
+␞
+The component was not fully checked. 
+␞
+%1 | verdict: %2
+␞
+%1. %2
+␞
+Manual entry: %1
+␞
+General information
+␞
+First identify which laptop you have: manufacturer, model, and OS. That is the basis for comparing with the listing.
+␞
+Sometimes a different configuration or variant is sold. Matching the model helps you avoid buying the wrong device.
+␞
+Click "Collect readings automatically".
+␞
+Compare manufacturer and model with the chassis label and the listing.
+␞
+If there is a serial number, write it down. Do not share it unnecessarily.
+␞
+Confirm Windows boots without errors.
+␞
+Do not assume the laptop is new just because the system shows specifications.
+␞
+Model identified and matches the listing
+␞
+Good specification cross-check.
+␞
+Model only partly identified
+␞
+Compare the label and BIOS manually.
+␞
+Model does not match the listing
+␞
+Serious reason to stop the purchase until explained.
+␞
+Specifications describe the device but do not prove it is new or never repaired.
+␞
+Some vendors store internal model names in the system. Compare them with the label.
+␞
+Manufacturer, model, OS, and basic details will be read.
+␞
+If the listing shows a different model, note it.
+␞
+No data
+␞
+Manufacturer
+␞
+Serial number
+␞
+OS
+␞
+CPU
+␞
+Memory
+␞
+System information received. Compare it with the chassis and listing.
+␞
+Could not identify the model. Check the label on the chassis.
+␞
+Model not identified
+␞
+Without a model it is harder to match the laptop to the listing.
+␞
+You noted a discrepancy. Do not continue the purchase until the seller explains it.
+␞
+System information received
+␞
+Model: %1. This identifies the device, not proof of good health. 
+␞
+Do not call the laptop new based only on this data.
+␞
+BIOS and system information
+␞
+BIOS/UEFI starts the laptop before Windows. Model, serial number, and firmware date are usually visible there.
+␞
+Matching the serial number with the chassis helps confirm this system belongs to this machine. 
+␞
+Collect BIOS information automatically.
+␞
+Reboot and enter BIOS (often F2, Del, Esc, or F10 — depends on the vendor).
+␞
+Compare model and serial number with the label.
+␞
+Check for a BIOS or drive password.
+␞
+Do not change BIOS settings unless necessary.
+␞
+Exit without saving if you changed nothing.
+␞
+BIOS opens and data matches
+␞
+Good cross-check.
+␞
+Could not enter BIOS
+␞
+Confirm the hotkey or whether a password is set.
+␞
+Unknown password set
+␞
+Problem for the buyer: the device may be restricted.
+␞
+BIOS date does not prove laptop age; firmware may have been updated.
+␞
+The app reads only what Windows already exposes. Entering BIOS is manual.
+␞
+BIOS vendor, version, and serial number are read if the system provides them.
+␞
+Note whether BIOS opened and serial numbers matched.
+␞
+BIOS manufacturer
+␞
+BIOS version
+␞
+BIOS date
+␞
+Board manufacturer
+␞
+Board model
+␞
+BIOS details read from Windows. Entering the BIOS menu must be done manually.
+␞
+BIOS or disk password detected
+␞
+An unknown password limits how you can use the laptop.
+␞
+BIOS version not identified
+␞
+Insufficient system data. Check BIOS manually.
+␞
+BIOS information received
+␞
+Version: %1. For a full check, enter BIOS and match the serial on the chassis.
+␞
+Cooling system
+␞
+Fans and heatsinks move heat away from the CPU and GPU. Dust and wear cause noise, throttling, and shutdowns.
+␞
+Overheating shortens lifespan and cuts performance. Before buying, listen to the fans and feel chassis heat.
+␞
+Power on and listen at idle: light fan noise is OK, grinding is not.
+␞
+Check whether vents look dusty.
+␞
+Use a hard surface without blocking vents.
+␞
+Open a few apps and a browser. The chassis may get warm but should not be painfully hot.
+␞
+Do not block airflow or run a long stress test on your lap.
+␞
+Stop immediately if you smell burning, see heavy throttling, or the machine shuts down.
+␞
+Write down what you notice. Report temperature only from a trusted sensor reading.
+␞
+No grinding, vents reasonably clean, chassis not burning hot
+␞
+Good practical inspection.
+␞
+Loud fans or hot chassis
+␞
+Needs attention: possible dust or weak cooling.
+␞
+Shutdowns, burning smell, fan not spinning
+␞
+Cooling problem.
+␞
+Temperature is shown only if Windows exposed an ACPI thermal zone. 
+␞
+Not every laptop exposes all sensors. A load stress test is not run.
+␞
+Available ACPI temperatures are read if the driver provides them.
+␞
+Describe fan noise, heat, and vent condition.
+␞
+ACPI temperature
+␞
+Sensor unavailable
+␞
+Zone %1
+␞
+CPU load at check time
+␞
+Frequency limit indicator
+␞
+under high load, frequency is well below the available maximum
+␞
+Only temperatures Windows provided were collected. No stress test was run.
+␞
+This model did not expose thermal sensors to Windows. Degrees were not invented.
+␞
+Signs of a cooling problem
+␞
+Your notes mention burning smell, grinding, or a fan that does not spin.
+␞
+ACPI reports a very high temperature
+␞
+About %1 °C. Windows sensor data, not a stress test.
+␞
+Elevated ACPI temperature
+␞
+About %1 °C at check time. Depends on load and ambient temperature.
+␞
+Available temperature in normal range
+␞
+ACPI: %1 °C. Not a complete map of every laptop sensor.
+␞
+Listen to the fans and keep vents clear.
+␞
+Manual cooling observations recorded
+␞
+Sensors unavailable; your notes were saved.
+␞
+Temperatures unavailable — assess heat manually
+␞
+Windows did not expose an ACPI thermal zone. Cooling cannot be assumed OK just because 
+␞
+Laptop display
+␞
+The display is what you use every day. Panel defects, backlight bleed, and dead pixels are often visible only on solid fills.
+␞
+Panel replacement is expensive. Find spots, bands, and dead pixels before buying, in calm lighting.
+␞
+Reduce bright light from behind and the sides; do not rely on full darkness only to spot dust.
+␞
+Press "Open color tests". The screen will fill with color.
+␞
+Use left/right or space to switch white, black, red, green, blue, and gray.
+␞
+On white and color fields look for dots of another color — possible dead or stuck pixels.
+␞
+On black at normal brightness look for bright edge patches — backlight bleed.
+␞
+On gray check uniformity: no dark zones, bands, or patches.
+␞
+Press Esc to exit, then mark any defects found.
+␞
+No dead pixels, bands, or patches
+␞
+Good visual result after careful inspection.
+␞
+Minor backlight quirks
+␞
+Sometimes normal; record and discuss with the seller.
+␞
+Bands, patches, several dead pixels, flicker
+␞
+Display problem. Consider walking away or negotiating.
+␞
+Display assessment is visual. The app shows colors but cannot see a dead pixel without a camera and calibration.
+␞
+Automatically only resolution and refresh rate are read. 
+␞
+Resolution and refresh rate of the current display will be read.
+␞
+After color tests, mark what you saw.
+␞
+Resolution
+␞
+Refresh rate
+␞
+Display parameters were read. Panel defects are assessed visually.
+␞
+Could not read display parameters.
+␞
+Display defects noted
+␞
+Your entry reports visual problems. Show them to the seller in daylight.
+␞
+Photograph the defect on a solid fill if the seller agrees.
+␞
+Display needs attention
+␞
+You noted backlight quirks or other remarks. Not always a defect, but worth considering.
+␞
+No visual defects noted
+␞
+Your inspection found no obvious issues. This is a manual check, not lab panel measurement.
+␞
+Display inspection not finished
+␞
+Resolution can be read automatically, but panel condition is not determined without your inspection.
+␞
+Graphics card
+␞
+The GPU displays the image and accelerates graphics. A laptop may have integrated graphics, a discrete GPU, or both.
+␞
+Compare the model with the listing and confirm Windows does not consider the adapter faulty. 
+␞
+Collect the adapter list automatically.
+␞
+Compare names with the listing.
+␞
+For integrated graphics dedicated memory may be 0 — that is normal; check shared memory.
+␞
+No graphics load test is run.
+␞
+Adapter present, Status OK, error code 0
+␞
+Windows considers the device working.
+␞
+Adapter found, status unknown
+␞
+Identified without device state.
+␞
+Status Error or ConfigManagerErrorCode ≠ 0
+␞
+Driver or device problem.
+␞
+DXGI DedicatedVideoMemory is the adapter's dedicated memory. 
+␞
+Artifacts, driver crashes, and temperatures are not checked automatically here.
+␞
+DXGI adapters, driver, and Win32_VideoController status will be read.
+␞
+Note artifacts or a black screen if you see them.
+␞
+Video adapter
+␞
+Video adapter not found.
+␞
+Adapters found
+␞
+GPU %1
+␞
+GPU %1: vendor
+␞
+GPU %1: driver
+␞
+GPU %1: driver date
+␞
+GPU %1: DXGI dedicated memory
+␞
+GPU %1: shared memory
+␞
+GPU %1: memory (WMI)
+␞
+GPU %1: Windows status
+␞
+GPU %1: device code
+␞
+Status received
+␞
+Video adapters were read via DXGI and WMI. No load test was run.
+␞
+GPU not identified
+␞
+Not enough data even to identify an adapter.
+␞
+Windows reports a video adapter error
+␞
+Adapter: %1. Check Device Manager and the driver.
+␞
+Video adapter appears working
+␞
+Adapter: %1. Windows Status = OK. This is device state, not an artifact check.
+␞
+Compare the GPU model with the listing. If both discrete and integrated GPUs exist, both should appear in the list.
+␞
+GPU found, device status unknown
+␞
+Adapter: %1. Name was read but Windows did not give a clear Status. 
+␞
+not specified
+␞
+Windows did not return the manufacturer.
+␞
+Without the manufacturer, it is more difficult to check whether the device matches the listing.
+␞
+Check the sticker on the housing.
+␞
+The declared brand does not match the SMBIOS/Windows data.
+␞
+They may sell a different product line or a refurbished housing.
+␞
+Stop the purchase until the seller explains the difference.
+␞
+The system did not report the model.
+␞
+The model is needed to verify the modification.
+␞
+Check the sticker and BIOS.
+␞
+The model line in the system is different.
+␞
+Often, it is a different version with a different screen, GPU, or battery.
+␞
+Check the full model code against the listing and the sticker.
+␞
+CPU model not received.
+␞
+The processor is a key part of the configuration.
+␞
+Repeat the scan or check the BIOS.
+␞
+The processor model code is different.
+␞
+A different CPU changes performance, thermal design power (TDP), and price.
+␞
+Do not buy until the seller confirms the actual processor.
+␞
+GPU
+␞
+Adapter not found via DXGI/WMI.
+␞
+A discrete graphics card often accounts for a large part of the price.
+␞
+Check whether the discrete graphics are enabled in the BIOS.
+␞
+The detected GPU does not match the declared model.
+␞
+A gap such as RTX 4060 instead of 4070 strongly affects price and performance.
+␞
+Check the ad and ask for an explanation.
+␞
+RAM
+␞
+RAM size not received.
+␞
+The memory capacity needs to be checked against the listing.
+␞
+Repeat the scan.
+␞
+The declared volume could not be understood.
+␞
+Specify the capacity as 16 GB or 32 GB.
+␞
+Correct the description and repeat the comparison.
+␞
+GiB/GB and a possible reserve for graphics have been taken into account.
+␞
+The actual volume differs significantly from the stated one.
+␞
+Less memory reduces the space available for apps and games.
+␞
+Ask the seller to confirm specs; do not rely on the listing alone.
+␞
+Memory type
+␞
+SMBIOS did not report the type of modules.
+␞
+DDR4 and DDR5 cannot be interchanged.
+␞
+Check the markings on the slats, if the casing allows.
+␞
+The type of modules is different.
+␞
+This is a different platform or an incorrect ad.
+␞
+Check the type of memory before purchasing.
+␞
+Storage
+␞
+Windows did not return the list of disks.
+␞
+The volume and model of the hard drive are often misrepresented in ads.
+␞
+The difference between decimal TB and Windows gibibytes has been taken into account.
+␞
+There are not enough matches to confirm the model.
+␞
+The drive is easy to replace.
+␞
+Check the model in the drive properties.
+␞
+The model or capacity of the drive does not match what is stated.
+␞
+A smaller or different disc changes the available space and lifespan.
+␞
+Ask for an explanation of the configuration before payment.
+␞
+Display resolution
+␞
+unspecified
+␞
+Screen parameters not received.
+␞
+Resolution affects the sharpness and price of the sensor.
+␞
+Check the Windows display settings.
+␞
+Failed to parse the claimed resolution.
+␞
+Specify it as 1920x1080 or 2560x1600.
+␞
+Correct the field and scan again.
+␞
+The current video mode does not match the one specified.
+␞
+There may be a different sensor or a lower resolution.
+␞
+Check the scale settings and the native resolution.
+␞
+Refresh Rate
+␞
+[Hz]
+␞
+Insufficient data to compare frequencies.
+␞
+Gaming panels often claim 144/165 Hz.
+␞
+Specify the frequency as a number, for example, 144.
+␞
+%1 Hz
+␞
+The current frequency differs from the stated one.
+␞
+Sometimes 60 Hz mode is enabled on a 144 Hz panel — that is not always a different display.
+␞
+Check the refresh rate in the Windows display settings.
+␞
+Battery capacity
+␞
+Design Capacity is not available.
+␞
+Battery capacity cannot be made up.
+␞
+Run powercfg /batteryreport.
+␞
+%1 MWh
+␞
+Unable to understand the stated capacity.
+␞
+Specify Wh or MWh.
+␞
+Correct the field in the description.
+␞
+%1 Wh (design)
+␞
+The factory capacity does not match the stated one.
+␞
+They could have installed a different battery or overstated the battery life.
+␞
+Check the battery report against the listing.
+␞
+Operating System
+␞
+The system name has not been received.
+␞
+The installed system does not match the one specified.
+␞
+A different OS is not a hardware fault, but it may differ from the listing and license.
+␞
+Check the licence and version with the seller.
+␞
+Reallocated sectors (SMART 5): %1
+␞
+Deferred sectors (SMART 197): %1
+␞
+Unrecoverable sectors (SMART 198): %1
+␞
+Reports of unrecoverable errors (SMART 187): %1
+␞
+NVMe IOCTL: no access to PhysicalDrive
+␞
+NVMe SMART log is unavailable (Win32 %1)
+␞
+NVMe SMART log: empty descriptor
+␞
+NVMe Available Spare: %1% (threshold %2%)
+␞
+NVMe temperature: %1 °C
+␞
+detected
+␞
+ERR
+␞
+No errors found
+␞
+WMI is unavailable: %1.
+␞
+The list of drives has not been received.
+␞
+The system does not report on the battery.
+␞
+The battery is charging.
+␞
+Mains supply
+␞
+Battery power.
+␞
+Built-in screen
+␞
+Screen
+␞
+Connected
+␞
+environment disabled
+␞
+disabled
+␞
+Status 1
+␞
+stream services
+␞
+HID keyboard
+␞
+Standard PS/2 keyboard
+␞
+HID-compatible keyboard
+␞
+HID-compatible mouse
+␞
+root USB
+␞
+USB Hub
+␞
+composite USB
+␞
+Touchpad
+␞
+Failed to initialise COM for WMI.
+␞
+Failed to configure COM security.
+␞
+The WMI service is unavailable.
+␞
+WMI is only available on Windows.
+␞
+Failed to connect to the WMI namespace %1.
+␞
+Failed to configure the WMI proxy.
+␞
+WMI query failed: %1
+␞
+PnP class: %1
+␞
+Motherboard
+␞
+Display
+␞
+Keyboard
+␞
+Mouse
+␞
+Microphone
+␞
+Audio output
+␞
+Audio controller
+␞
+Headphones / audio output
+␞
+Wi-Fi adapter
+␞
+Ethernet adapter
+␞
+Bluetooth adapter
+␞
+Battery
+␞
+Cooling
+␞
+USB Controller
+␞
+USB device
+␞
+Card reader
+␞
+Optical drive
+␞
+Fingerprint scanner
+␞
+Other device
+␞
+Component
+␞
+Main components
+␞
+Screen and input devices
+␞
+Audio
+␞
+Network and connectivity
+␞
+Power and cooling
+␞
+Additional components
+␞
+Other devices
+␞
+Cores: %1, threads: %2
+␞
+Base frequency: %1 MHz
+␞
+Windows status: %1
+␞
+Win32_Processor / Registry
+␞
+DXGI dedicated memory: %1
+␞
+Shared memory: %1
+␞
+Driver: %1
+␞
+Status: %1
+␞
+Total: %1
+␞
+could not determine capacity
+␞
+Modules: %1
+␞
+Module %1: %2
+␞
+, %1 MT/s
+␞
+Board serial number: %1
+␞
+Date: %1
+␞
+BIOS registry / Win32_BIOS
+␞
+Volume: %1
+␞
+Type: %1
+␞
+Interface: %1
+␞
+Built-in display
+␞
+, %1 Hz
+␞
+Resolution: %1 × %2
+␞
+Frequency: %1 Hz
+␞
+Form factor: %1
+␞
+Record
+␞
+Play
+␞
+Connection: %1
+␞
+Current charge: %1%
+␞
+Charging limit: %1% (%2)
+␞
+Charging limit: Not defined
+␞
+Design capacity: %1 MWh
+␞
+Full charge capacity: %1 mW·h
+␞
+Estimated wear: %1%
+␞
+Battery status: %1
+␞
+A maximum charge limit extends battery lifespan. It does not mean the battery is worn out.
+␞
+Chemistry: %1
+␞
+Security module detected
+␞
+Enabled
+␞
+Disabled
+␞
+Activated
+␞
+Not activated
+␞
+Specification: %1
+␞
+flagship
+␞
+excellent
+␞
+good
+␞
+average
+␞
+below average
+␞
+weak
+␞
+very weak
+␞
+could not determine
+␞
+Catalog has no valid asOf date
+␞
+Bundled catalog not found
+␞
+bundled catalog
+␞
+Could not open %1
+␞
+local cache
+␞
+Unable to determine locale
+␞
+Without a model, it cannot be compared with modern counterparts.
+␞
+Task estimation is not available until there is a valid component name.
+␞
+Relevance is not displayed without identification.
+␞
+not recognized
+␞
+Windows did not return the processor model.
+␞
+Model: %1
+␞
+. Cores: %1, threads: %2
+␞
+%1 — %2. Rated by model, generation, and core layout; no invented Cinebench scores.
+␞
+Multithreaded performance matches the top laptop segment for 2024–2026. Single-thread speed depends on generation; newer Core Ultra 200HX and Ryzen AI 300 lines lead.
+␞
+Modern laptop CPU: handles heavy 2026 workloads well. Current flagships are slightly ahead, but the gap does not make this model obsolete.
+␞
+Mid or good versus current 2026 laptops. Fine for office and study; not ideal for heavy editing or new AAA games.
+␞
+By 2026 standards the CPU lags current mobile lines. New apps and multitasking will hit core and architecture limits.
+␞
+Gaming, editing, development, virtualization, everyday multitasking.
+␞
+Office, browser, studying, undemanding games, light video editing.
+␞
+Light office and web. Modern games and heavy suites only with caveats.
+␞
+In 2026 this configuration remains relevant for used purchase and daily use.
+␞
+In 2026 this is an aging platform. Judge price and your workloads.
+␞
+catalogue + identification
+␞
+generation identification
+␞
+The discrete or integrated adapter has not been identified.
+␞
+. Allocated DXGI memory: %1
+␞
+%1 — %2. Line, generation, and VRAM (if reported) are considered. Mobile TGP is often not exposed by Windows and is not invented.
+␞
+Top mobile graphics 2025–2026: modern games at high quality, upscalers, and current APIs.
+␞
+AAA games, 3D, GPU-accelerated rendering, on-device neural networks.
+␞
+In 2026, this is a relevant gaming/creative level.
+␞
+Very strong mobile GPU for 1080p and often 1440p in current games. 50-series flagships are higher, but headroom remains for most tasks.
+␞
+Modern games, streaming, GPU acceleration in video editing.
+␞
+Still a very good choice in 2026, especially used.
+␞
+Solid 1080p gaming. New releases may need medium settings or DLSS/FSR.
+␞
+Games on high/medium settings, daily graphics, light editing.
+␞
+It's still relevant for 1080p in 2026, but it's no longer at the top of the market.
+␞
+Mid tier: older and light games are fine; new AAA needs compromises.
+␞
+Esports, indie, office, video.
+␞
+For 2026, this is already a mid-range model. The price should reflect this.
+␞
+Weak or outdated graphics for 2026. Modern games and GPU effects are limited.
+␞
+Desktop, video, older games. Do not expect new AAA at ultra.
+␞
+Looks outdated in 2026 if sold as a gaming laptop.
+␞
+GPU series identification
+␞
+The amount of RAM was not obtained.
+␞
+GlobalMemoryStatusEx: %1 bytes
+␞
+ Type: %1
+␞
+. Module frequency: %1
+␞
+%1 — %2. For 2026, 16 GB is a practical minimum and 32 GB is comfortable headroom. GB versus GiB difference is not penalized.
+␞
+Headroom for modern OS, browsers, games, and editing without constant memory pressure.
+␞
+Enough for most 2026 workloads. Heavy editing and VMs are better with 32 GB.
+␞
+For the latest versions of Windows and the browser, the space is already tight.
+␞
+Games, creative work, many tabs, virtual machines.
+␞
+Office work, studying, gaming, and moderate development.
+␞
+Light office work. Modern games and Chrome will be limited by the storage capacity.
+␞
+DDR5 and sufficient capacity in 2026 are the current standard.
+␞
+In 2026, this amount will seem outdated.
+␞
+A viable configuration, but not top of the market.
+␞
+volume and type from Windows
+␞
+The drive is not identified.
+␞
+Drive without a model
+␞
+Model: %1. Bus: %2. Type: %3
+␞
+. The SMART/HealthStatus is not included in this assessment.
+␞
+%1 — %2 by type and capacity. Windows often does not report exact Gen4/Gen5 bus speed, so PCIe generation is not invented. Drive wear is assessed separately in diagnostics.
+␞
+NVMe is a current 2026 storage class. MB/s figures are not stated without a test.
+␞
+System, games, installation. By 2026, NVMe will be the norm.
+␞
+The volume and type meet the expectations of the 2026 market.
+␞
+The type is relevant, but the storage capacity is a bit small for a modern game library.
+␞
+SATA SSDs are noticeably slower than NVMe drives, but faster than HDDs.
+␞
+System and documents. Difficult game installation – with reservations.
+␞
+In 2026, a SATA SSD will be a low- to mid-range option for a laptop.
+␞
+The HDD speed does not meet the expectations for 2026.
+␞
+File archive. The system and games on the HDD will be slow.
+␞
+As a system drive, it looks outdated in 2026.
+␞
+type and capacity of the storage device
+␞
+Display resolution not received. Panel type, brightness, and gamut are not invented.
+␞
+Active Windows display: %1×%2, %3 Hz. Panel type and brightness are unavailable and not filled in.
+␞
+%1 — %2. Rated by resolution and refresh. IPS/OLED, DCI-P3, and nits are shown only with reliable data — none now.
+␞
+High refresh helps in games. Color accuracy is not claimed without EDID/panel data.
+␞
+60–90 Hz is a usable screen. For 2026 gaming, high refresh is expected on gaming models.
+␞
+Work, watching, gaming. There are enough extra pixels for editing.
+␞
+Office and web. For gaming, frequency and GPU are more important than Extra HD.
+␞
+HD 1366×768 in 2026 — an outdated class.
+␞
+Full HD and higher will still be the mainstream standard in 2026.
+␞
+Windows resolution and refresh rate
+␞
+Catalog currency from %1. Data older than %2 days may not reflect today's market.
+␞
+Component catalog not loaded. Only built-in generation heuristics are used.
+␞
+Discrete GPU
+␞
+Integrated GPU
+␞
+Display %1
+␞
+Cache is older than the bundled catalog; using the bundled catalog.
+␞
+No remote update URL configured. Using bundled catalog from %1.
+␞
+No update URL and could not load bundled catalog: %1
+␞
+No network or source unavailable (%1). Keeping the last saved database.
+␞
+Source responded but catalog is invalid: %1
+␞
+Could not save the updated catalog to disk.
+␞
+Catalog updated. As of: %1.
+␞
+Overall GOOD / MEDIUM / BAD is driven by the severity of confirmed problems, 
+␞
+does not affect the overall score as a fault
+␞
+%1: %2
+␞
+Automatic check was not run
+␞
+Confirmed capacity calculation: wear, not controller failure
+␞
+Consider a possible battery replacement.
+␞
+note, not a critical fault
+␞
+High: system or calculated data
+␞
+Resolve this issue before you buy.
+␞
+confirmed critical fault
+␞
+Data collection error; this is not a verdict on hardware failure
+␞
+identification, not a health rating
+␞
+Medium: deviation or wear, not a proven failure
+␞
+Clarify this item before you buy.
+␞
+note
+␞
+Insufficient data or no supported sensor
+␞
+Checked; no serious issues found
+␞
+supports normal operation
+␞
+Manual check was not run (NOT_TESTED)
+␞
+%1 (manual BAD): %2
+␞
+Subjective user rating, not automatic diagnostics
+␞
+Verify this defect in person before you buy.
+␞
+user confirmed a fault
+␞
+%1 (manual MEDIUM): %2
+␞
+manual note
+␞
+subjective inspection without notes
+␞
+LISTING AND ACTUAL COMPONENTS DO NOT MATCH
+␞
+Listed specification mismatch
+␞
+Specification mismatch is a separate category. It is not the same as a hardware fault.
+␞
+Listed specs
+␞
+Claimed and actual specifications do not match
+␞
+specification note, not hardware failure
+␞
+Claimed: %1. Detected: %2. %3
+␞
+High confidence for this field
+␞
+%1: could not verify against listing
+␞
+serious automatic faults were confirmed (%1)
+␞
+user reported a fault in manual checks
+␞
+Result is BAD because %1.
+␞
+Automatic checks have not produced results yet. That is not a fault, 
+␞
+there are confirmed notes or wear
+␞
+specification does not match the listing
+␞
+Result is MEDIUM because %1. Multiple minor notes are not treated as a critical failure.
+␞
+Result is GOOD because no serious faults were found on checked components. 
+␞
+No confirmed critical faults.
+␞
+Missing data (%1) did not lower the score as a fault.
+␞
+Untested items (%1) are not treated as defects.
+␞
+Points deducted: %1. Final score: %2 / 100.
+␞
+Untested items (not a fault): %1.
+␞
+Insufficient data for: %1. This is not an automatic BAD.
+␞
+The app does not determine whether the laptop is new or used, and does not replace a teardown.
+␞
+The keyboard is used for typing and system control. Sticky, silent, or phantom keys make the laptop hard to use.
+␞
+Replacing a laptop keyboard is often expensive. Check every important key before buying.
+␞
+Go to the result step — the on-screen keyboard will appear.
+␞
+Press keys on the physical keyboard. RU or EN layout should not prevent highlighting.
+␞
+Green key — AUTOMATICALLY_DETECTED. If a press did not highlight, click the key on the diagram — that is USER_REPORTED.
+␞
+Check letters, numbers, F1–F12, left and right modifiers, arrows, and navigation.
+␞
+Press the numpad, Win, Print Screen, and Pause if present. Missing keys on a laptop are not a fault.
+␞
+Press "Finish check" when done. An unchecked key is not considered working.
+␞
+Main keys respond
+␞
+Good interactive check result.
+␞
+Only part of keys checked
+␞
+Insufficient data for unchecked keys.
+␞
+Key does not press or sticks
+␞
+Keyboard problem.
+␞
+Percent is based on main keys on the on-screen layout. Numpad is optional. 
+␞
+Win, Print Screen, and Pause are often intercepted by the system. Mark them manually (USER_REPORTED). 
+␞
+The app opens an interactive keyboard and listens for physical presses while you are on this screen.
+␞
+A key that did not highlight can be marked with the mouse. That is USER_REPORTED, not AUTOMATICALLY_DETECTED.
+␞
+Interactive keyboard ready. Press physical keys.
+␞
+Keys checked
+␞
+Keyboard issues noted
+␞
+Notes mention keys that do not work or stick.
+␞
+ Some keys were marked manually (USER_REPORTED), not AUTOMATICALLY_DETECTED.
+␞
+Main keys responded
+␞
+Checked %1% of main keys. Numpad and system keys missing on this model are not faults.
+␞
+Windows may intercept Win, Print Screen, and Pause. If present, test them separately or mark manually.
+␞
+Keyboard checked partially
+␞
+Checked %1% of main keys. Unchecked keys are not considered working.
+␞
+Keys barely checked
+␞
+The touchpad replaces a mouse. Cursor movement, left and right click, scroll, and gestures matter.
+␞
+A faulty touchpad makes the laptop awkward. Sometimes the driver, sometimes the panel.
+␞
+Disconnect an external mouse if connected.
+␞
+Move your finger across the touchpad: the cursor should move smoothly.
+␞
+Press left and right zones or tap lightly.
+␞
+Test two-finger scroll.
+␞
+On the LaptopCheck test area move the cursor and click mouse buttons.
+␞
+Note dead zones, false clicks, and cursor jumps.
+␞
+Cursor and clicks work across the surface
+␞
+Gestures work partly
+␞
+May be settings or driver — clarify.
+␞
+Dead zones, false clicks, cursor stuck
+␞
+Touchpad problem.
+␞
+The touchpad is checked by hand. The app records movement and clicks but does not replace inspection.
+␞
+Some gestures depend on the vendor driver and Windows settings.
+␞
+The app opens an area to test cursor movement and clicks.
+␞
+Mark the touchpad check result.
+␞
+Touchpad test area ready. Move your finger and click.
+␞
+Cursor moved
+␞
+Left click
+␞
+Right click
+␞
+Touchpad has errors
+␞
+Notes mention dead zones or touchpad failure.
+␞
+Basic touchpad actions completed
+␞
+Cursor moved; left and right click recorded. Still test gestures separately.
+␞
+Touchpad checked partially
+␞
+Some actions recorded, some not. Unchecked actions are not considered working.
+␞
+Touchpad not checked
+␞
+Movement and clicks were not recorded.
+␞
+Screen and input
+␞
+Dead or stuck pixels, spots, bands, uneven backlight, panel defects.
+␞
+Panel replacement is expensive. Defects are often visible only on solid fills and at different angles.
+␞
+Open the screen test (full-screen colour fields).
+␞
+Look at the image on light and dark backgrounds.
+␞
+Check backlight uniformity.
+␞
+Check for dead pixels.
+␞
+Watch for unusual colour spots.
+␞
+View the screen from different angles.
+␞
+Inspect the screen in normal room lighting for glare and reflections.
+␞
+Even fields of white, black, red, green, blue, and grey without wrong-colour dots or bands.
+␞
+GOOD: no dead pixels, bands, or spots. Mild glare on a glossy screen in normal light is not a panel fault.
+␞
+MEDIUM: noticeable edge glow or mild unevenness. BAD: dead pixels, bands, spots, flicker.
+␞
+Do not confuse normal glossy-screen reflections with a panel fault. Judge reflections separately from image defects.
+␞
+Dead, sticking, or double-typing keys; failure when pressing several keys at once.
+␞
+On many laptops individual keys cannot be repaired. It is better to find failures before you buy.
+␞
+Open the interactive keyboard test.
+␞
+Press each key.
+␞
+Check that every press appears on the layout.
+␞
+Watch for sticking keys.
+␞
+Test several keys at once if the layout supports it.
+␞
+Each press highlights the matching key. A key must not stick or register twice.
+␞
+GOOD: all tested keys press once and release.
+␞
+MEDIUM: some keys feel stiff. BAD: no response, sticking, false repeats.
+␞
+No movement, cursor jumps, dead clicks, gestures not working.
+␞
+A faulty touchpad is awkward without a mouse and is often related to the cable or buttons.
+␞
+Move the cursor across the test area.
+␞
+Test clicks (left and right).
+␞
+Test scroll gestures with the wheel or two fingers.
+␞
+Test multi-touch if supported.
+␞
+Check smoothness and stability.
+␞
+The cursor moves smoothly, clicks work, and scrolling moves content without jumps.
+␞
+GOOD: movement, clicks, and scrolling behave predictably.
+␞
+MEDIUM: minor cursor jumps. BAD: no movement, clicks fail, erratic jumps.
+␞
+Speakers
+␞
+Connectivity
+␞
+Silence, crackling, dropouts, one channel missing.
+␞
+Speakers are built into the chassis. Crackling or a dead channel is hard to hide with a quick fix.
+␞
+Play the test sound.
+␞
+Check left and right channels if available.
+␞
+Listen for crackling and dropouts.
+␞
+Judge overall playback quality.
+␞
+A clean tone is audible. Left channel on the left, right on the right, without buzzing.
+␞
+GOOD: both channels audible, no crackle or dropouts.
+␞
+MEDIUM: one channel quieter or mild noise. BAD: silence, heavy crackle, channel missing.
+␞
+No recording, heavy noise, dropouts, muffled sound.
+␞
+The microphone is needed for calls. Faults are often confused with Windows privacy blocking access.
+␞
+Start the recording test.
+␞
+Record a short clip (say a few words).
+␞
+Play it back.
+␞
+Check for background noise and dropouts.
+␞
+Your voice is clear in the recording, without constant dropouts.
+␞
+GOOD: voice is audible; background noise is moderate.
+␞
+MEDIUM: quiet recording or noticeable noise. BAD: silence, crackle, dropouts.
+␞
+Web camera
+␞
+No image, banding, frozen picture, severe distortion.
+␞
+The camera may be covered by a shutter or hotkey. Distinguish that from a dead module.
+␞
+Open the camera preview.
+␞
+Confirm there is a picture.
+␞
+Check image stability.
+␞
+Look for unusual distortion.
+␞
+A live image. Covering the lens with your hand should darken the picture.
+␞
+GOOD: live picture without bands. Shutter, if present, opens.
+␞
+MEDIUM: dark or noisy picture. BAD: no image after checking shutter and permissions.
+␞
+Chassis
+␞
+Cracks, deformation, loose hinges, damaged mounts or ports.
+␞
+Chassis damage affects hinges, cooling, and safety. Signs of opening are a reason to ask about repair, not an automatic verdict.
+␞
+Inspect the chassis from all sides.
+␞
+Look for cracks and deformation.
+␞
+Open the lid several times and check hinges.
+␞
+Check fasteners and joints.
+␞
+Note signs of prior opening or repair.
+␞
+Visually inspect external ports.
+␞
+The lid opens evenly, hinges are quiet, no cracks. Use marks are not the same as failure.
+␞
+GOOD: no cracks or play. Light scuffs are acceptable.
+␞
+MEDIUM: visible wear, disassembly marks without damage. BAD: cracks, broken hinges, deformation.
+␞
+Do not automatically claim the laptop was opened or repaired without solid grounds. 
+␞
+USB and other ports
+␞
+Dead USB ports, loose power jack, missing HDMI/audio, damaged sockets.
+␞
+Ports fail from looseness and corrosion. Testing with a flash drive and charger takes minutes and avoids costly repair.
+␞
+Test available USB ports (flash drive or mouse).
+␞
+Test the power jack: charging is detected and the plug fits firmly.
+␞
+Test HDMI and other video outputs if present.
+␞
+Test the audio jack.
+␞
+Test any other ports you can reach.
+␞
+USB devices appear, charging works, HDMI shows a picture, headphones are audible.
+␞
+GOOD: tested ports work; no excessive looseness.
+␞
+MEDIUM: one port not tested or slight play. BAD: port dead, no charge, broken connector.
+␞
+Manual check by the user following instructions. Subjective rating; does not replace hardware diagnostics.
+␞
+No issues noted on inspection
+␞
+User rated GOOD. This is a subjective inspection, not automatic confirmation of good health.
+␞
+Inspection notes present
+␞
+User rated MEDIUM. Pay attention to this component before you buy.
+␞
+User reported a fault
+␞
+User rated BAD. This is a reported problem; verify it visually using the comment.
+␞
+Check skipped
+␞
+User chose NOT TESTED. Skipping is not a fault and does not lower the overall score as a defect.
+␞
+%1. Comment: %2
+␞
+Comment: %1
+␞
+Check type: MANUAL. Result source: user rating.
+␞
+System memory
+␞
+RAM holds data for running programs. RAM errors cause freezes and blue screens.
+␞
+Compare actual capacity with the listing and check whether the Windows Memory Diagnostic result is in the log.
+␞
+Collect capacity, usage, and module list automatically.
+␞
+Compare capacity with the seller's listing.
+␞
+If Windows Memory Diagnostic is in the log, the app will show its outcome.
+␞
+A full error test requires reboot (mdsched.exe) and is not started here.
+␞
+Windows Memory Diagnostic: no errors
+␞
+A recorded system test with no errors.
+␞
+Memory diagnostic found errors
+␞
+This is a serious signal.
+␞
+Memory test never run
+␞
+Capacity can be compared but errors were not checked.
+␞
+Capacity and module list are configuration, not proof of no errors. 
+␞
+LaptopCheck does not run its own RAM write test. 
+␞
+Capacity, available memory, modules, and memory diagnostic log will be read.
+␞
+Enter the advertised capacity and any blue screens.
+␞
+Total
+␞
+Available now
+␞
+In use now
+␞
+SMBIOS did not report
+␞
+Memory modules
+␞
+, %1 MHz
+␞
+Module %1
+␞
+Memory test date
+␞
+No result in the log
+␞
+A system memory diagnostic result was found.
+␞
+Memory capacity was read. No Windows Memory Diagnostic result in the log.
+␞
+Memory capacity not identified
+␞
+Not enough data even to verify configuration.
+␞
+Windows Memory Diagnostic found errors
+␞
+The system already recorded memory errors. Capacity: %1.
+␞
+Memory cannot be considered healthy. Consider refusing the purchase or demanding replacement.
+␞
+System memory test found no errors
+␞
+Capacity: %1. An existing Windows Memory Diagnostic result was used, not a made-up test.
+␞
+Compare capacity with the listing. A full repeat test still requires reboot.
+␞
+Capacity read, memory errors not checked
+␞
+The system reports %1. There is no Windows Memory Diagnostic in the log. 
+␞
+Compare capacity with the listing. If possible, request an mdsched.exe test.
+␞
+Network adapters
+␞
+Wi-Fi and Ethernet let you use the device live and see whether Windows sees network hardware.
+␞
+Missing Wi-Fi or a driver error is a common reason to negotiate or walk away.
+␞
+Compare Wi-Fi and Ethernet presence with the listing.
+␞
+The app does not ping the internet or change network settings.
+␞
+Adapters present, error code 0
+␞
+Windows considers devices working. Internet was not pinged.
+␞
+Identified without state.
+␞
+Device error code ≠ 0
+␞
+Driver or hardware problem.
+␞
+Adapter presence does not prove stable Wi-Fi on a real network. Link speed is not measured.
+␞
+Physical Windows network adapters will be read.
+␞
+Note whether Wi-Fi picks up the seller's network.
+␞
+Windows did not return physical network adapters.
+␞
+present
+␞
+not found
+␞
+Adapter %1
+␞
+network
+␞
+Adapter %1: device code
+␞
+Adapter list collected. Internet speed was not measured.
+␞
+Network adapters not identified
+␞
+Wi-Fi or Ethernet cannot be confirmed from missing data alone.
+␞
+Network device error
+␞
+Device Manager reports an error code. This is not a signal strength test.
+␞
+Network adapters without device error
+␞
+Windows sees adapters with no Device Manager error code. 
+␞
+If needed, open a web page at the seller's. No ping is not a fault.
+␞
+Ports and connectors
+␞
+Ports connect charger, USB drives, monitor, headphones, and network. A loose or dead port limits the laptop.
+␞
+Ports suffer in transit. A connector can look fine outside but not pass data or power.
+␞
+Inspect each port: bent pins, play, burn marks.
+␞
+Plug a USB stick into each USB port and confirm Windows sees it.
+␞
+If USB-C is present, test charging and data if the seller allows.
+␞
+Connect a monitor or TV via HDMI/DisplayPort if you have a cable.
+␞
+Plug headphones into the audio jack and check sound.
+␞
+Test card reader or Ethernet if present.
+␞
+Mark each port: working, not checked, or problem.
+␞
+All available ports checked and work
+␞
+Good result.
+␞
+Some ports not checked
+␞
+Insufficient data for those connectors.
+␞
+Port broken or damaged
+␞
+Problem.
+␞
+An unchecked port cannot be considered working. Mark only what you actually plugged in.
+␞
+Without a cable and partner device a port cannot be tested. The app does not simulate connection.
+␞
+A typical port list is prepared for manual marks. The app does not know which ports are on a specific chassis.
+␞
+Mark each port's state.
+␞
+Mark ports after testing with a cable or device.
+␞
+OK
+␞
+Issue
+␞
+Working
+␞
+Problems
+␞
+Faulty ports noted
+␞
+Ports marked with problems: %1. Unchecked ports are not considered working.
+␞
+Marked ports work
+␞
+All marked ports are listed as working. This is a manual check.
+␞
+Ports checked partially
+␞
+Working: %1. Not checked: %2.
+␞
+Ports not checked
+␞
+No marks from real connector testing.
+␞
+Laptop chassis
+␞
+The chassis protects internals. Cracks, hinge play, and opening marks may indicate drops, repair, or tired hinges.
+␞
+Even with good Windows tests, damaged hinges and lid hurt reliability. Visible only on inspection.
+␞
+Inspect lid and bottom panel in good light.
+␞
+Open and close the lid slowly. Hinges should not crunch or wobble heavily.
+␞
+Check that the lid holds angle and does not gap from the body.
+␞
+Check corners: chips and cracks often follow drops.
+␞
+Look at screws: stripped heads and mixed screws may suggest opening but do not alone prove repair.
+␞
+Check rubber feet, vent grilles, and excessive chassis flex.
+␞
+Record all remarks. Do not call it "new" or "used" from appearance alone.
+␞
+No cracks, hinges hold the lid
+␞
+Good external condition on inspection.
+␞
+Scratches, wear without play
+␞
+Signs of use. Not a technical fault by itself.
+␞
+Cracks, broken hinges, chassis play
+␞
+Physical condition problem.
+␞
+The app separates technical state and signs of use. 
+␞
+External inspection is subjective. Scratches are not hidden repair; a tidy shell does not prove no repair.
+␞
+Chassis is not assessed automatically. Your inspection is required.
+␞
+Mark hinge, lid, and body condition, then add notes.
+␞
+Inspect the chassis and mark the result. No automatic cosmetic scoring.
+␞
+Chassis damage noted
+␞
+Inspection notes cracks, play, or breakage. Physical signs, not full laptop history.
+␞
+Photograph damage and ask whether it affects hinges and lid.
+␞
+Signs of use
+␞
+Cosmetic or other remarks recorded. This does not technically label the laptop new or used.
+␞
+No obvious damage on inspection
+␞
+Your inspection found an intact-looking chassis. This does not prove the laptop is new.
+␞
+Chassis inspection not finished
+␞
+Without inspection marks, physical condition is not scored.
+␞
+LaptopCheck — inspection report
+␞
+Model:
+␞
+Serial number:
+␞
+no data
+␞
+OS:
+␞
+Overall result
+␞
+score
+␞
+coverage
+␞
+Why this rating was given
+␞
+Confirmed problems
+␞
+Suspected notes
+␞
+Score breakdown
+␞
+, deducted %1
+␞
+Final score: %1 / 100
+␞
+Insufficient data (not a fault)
+␞
+Not checked (not a fault)
+␞
+Claimed:
+␞
+Detected:
+␞
+Specification mismatch is not the same as a hardware fault.
+␞
+Technical tests alone do not prove the laptop is new or used. 
+␞
+Wear formula: (1 − Full Charge Capacity / Design Capacity) × 100
+␞
+Design source:
+␞
+Full charge source:
+␞
+powercfg /batteryreport may not include charge limit.
+␞
+No storage information was received.
+␞
+Free:
+␞
+Windows health:
+␞
+Wear:
+␞
+Missing SMART data does not mean the drive is healthy.
+␞
+Automatic checks
+␞
+Not checked.
+␞
+Type:
+␞
+ • subjective user assessment
+␞
+This section ran in wizard demonstration mode.
+␞
+Notes:
+␞
+Raw data
+␞
+Collection status:
+␞
+automatic collection completed
+␞
+automatic collection with gaps
+␞
+not performed
+␞
+Time:
+␞
+Analysis method:
+␞
+Status reason:
+␞
+Collected values: none. Gaps are not invented.
+␞
+source:
+␞
+collection:
+␞
+success
+␞
+Manual checks
+␞
+GOOD/MEDIUM/BAD ratings are set by the user. This is not the program's hardware verdict.
+␞
+Skipping is not a successful check.
+␞
+Comment:
+␞
+User notes
+␞
+No notes.
+␞
+Recommendations before purchase
+␞
+Compare model, serial number, and specs with the listing and label.
+␞
+Do not assume a component is healthy when a check returned no data.
+␞
+Ask for repair documentation if the chassis or BIOS raises questions.
+␞
+Separately judge signs of use and overall technical condition.
+␞
+SSD or HDD drive
+␞
+The drive holds Windows, apps, and files. SMART and MSFT_PhysicalDisk health help spot wear early.
+␞
+Before buying, know model, capacity, free space, and any disk health warnings.
+␞
+Collect the drive list automatically.
+␞
+Compare model, type (SSD/HDD), and capacity with the listing.
+␞
+If Windows returns HealthStatus, Wear, or PredictFailure — the app shows them without invented numbers.
+␞
+USB bridges and RAID often hide SMART — then "insufficient data" is honest.
+␞
+HealthStatus Healthy and PredictFailure = no
+␞
+Windows storage subsystem considers the disk healthy.
+␞
+HealthStatus Warning, nonzero problem SMART attributes, high wear
+␞
+Deviations present.
+␞
+Unhealthy or PredictFailure = yes
+␞
+System warns of failure.
+␞
+Model present, SMART/HealthStatus unavailable
+␞
+Insufficient data. Missing SMART is not a fault.
+␞
+Wear on MSFT_PhysicalDisk is consumed-life percent from Windows. 
+␞
+Not all controllers expose SMART without admin rights. No warning does not prove the disk is new.
+␞
+Model, capacity, volumes, media type, and available health metrics will be read.
+␞
+Record warnings you saw in another utility.
+␞
+Storage drives
+␞
+Windows did not return a disk list
+␞
+Could not get the drive list.
+␞
+Drives found
+␞
+Disk %1: model
+␞
+Model not specified
+␞
+Disk %1: capacity
+␞
+Disk %1: free
+␞
+Disk %1: volumes
+␞
+Disk %1: type
+␞
+Disk %1: bus
+␞
+Disk %1: Windows health
+␞
+HealthStatus unknown (0/empty). Get-PhysicalDisk "Healthy" is not copied
+␞
+Disk %1: OperationalStatus
+␞
+Disk %1: wear (Wear)
+␞
+Disk %1: SMART PredictFailure
+␞
+Unavailable. No response does not mean "no failure"
+␞
+Disk %1: SMART source
+␞
+Disk %1: NVMe Percentage Used
+␞
+Disk %1: NVMe Critical Warning
+␞
+Disk %1: NVMe Media Errors
+␞
+Disk %1: NVMe Unsafe Shutdowns
+␞
+Disk %1: NVMe Available Spare
+␞
+Disk %1: NVMe Spare Threshold
+␞
+Disk %1: NVMe temperature
+␞
+Disk %1: NVMe Power On Hours
+␞
+h
+␞
+Disk %1: SMART
+␞
+Volume %1
+␞
+%1 free of %2
+␞
+Windows health rating present
+␞
+Worst HealthStatus
+␞
+MSStorageDriver_FailurePredictStatus unavailable; this is not confirmation of health
+␞
+Drive metrics are from Windows only. Missing SMART fields are not filled in.
+␞
+Storage drives not identified
+␞
+Without a disk list you cannot assess configuration and condition.
+␞
+SMART warns of failure
+␞
+PredictFailure = yes. The drive cannot be considered healthy.
+␞
+Do not buy without disk replacement or a large discount.
+␞
+Windows considers the drive unhealthy
+␞
+Signs of critical wear or disk errors
+␞
+SMART/NVMe/Wear values point to a problem. These are not invented values.
+␞
+Drive needs attention
+␞
+Windows or SMART shows a warning or noticeable wear.
+␞
+NVMe SMART without failure, but remarks
+␞
+Percentage Used %1%, spare %2%, unsafe shutdowns %3. 
+␞
+NVMe SMART without critical warnings
+␞
+Log page 0x02: Percentage Used %1%, Available Spare %2%, Critical Warning 0, Media Errors 0. 
+␞
+Compare model and capacity with the listing.
+␞
+Storage subsystem considers disks healthy
+␞
+Drives found: %1. HealthStatus = Healthy. 
+␞
+No PredictFailure, no full health rating
+␞
+No failure reported, but no full HealthStatus. 
+␞
+Drives identified, health not confirmed
+␞
+Drives found: %1. Model and capacity read, but Windows did not return HealthStatus/SMART. 
+␞
+Ask to show SMART in the vendor utility if the seller agrees.
+␞
+Automatic diagnostics could not be completed.
+%1
+␞
+Close LaptopCheck? An unsaved PDF report will not be written automatically.
+␞
+Windows health
+␞
+The system log keeps blue screens, unexpected shutdowns, and device errors — traces the seller may omit.
+␞
+Repeated Kernel-Power 41, Event 6008, and bugcheck events suggest instability.
+␞
+Collect Windows version and device errors automatically.
+␞
+The app reads existing events only; it fixes nothing.
+␞
+No devices with errors and no cluster of critical crashes
+␞
+Log shows no obvious instability.
+␞
+Devices with error codes
+␞
+Check Device Manager.
+␞
+Several unexpected shutdowns or bugcheck
+␞
+Serious signal.
+␞
+The log may have been cleared. Missing events do not prove there were never crashes.
+␞
+Windows version, PnP errors, and events 41/6008/1001 will be read.
+␞
+Note whether you saw a blue screen during inspection.
+␞
+Operating system
+␞
+Kernel
+␞
+Architecture
+␞
+Devices with errors
+␞
+Unexpected shutdown/bugcheck events
+␞
+Device error %1
+␞
+%1 — code %2
+␞
+Log event %1
+␞
+Existing system information was read. The log may have been cleared; no new stability tests were run.
+␞
+Windows version not identified
+␞
+Without OS version you cannot match the listing and log.
+␞
+Repeated critical crashes in the log
+␞
+Events 41/6008/1001 found: %1. Not proof of current failure, but a serious instability trace.
+␞
+Ask to see the laptop after sleep, load, and several reboots.
+␞
+System remarks present
+␞
+Devices with errors: %1, critical events: %2. Investigate the cause.
+␞
+No current critical traces in the system
+␞
+%1. No devices with errors; no bugcheck cluster in the sample. The log may have been cleared.
+␞
+This is not a Windows load test.
+␞
+Detected; performance rating does not apply
+␞
+No components at this tier
+␞
+Back
+␞
+Components
+␞
+Detect again
+␞
+Update database
+␞
+Full inventory of detected hardware. Tier S–F is market relevance 
+␞
+%1 The local database was not replaced with made-up numbers.
+␞
+Reading components from Windows…
+␞
+Checking for catalog updates…
+␞
+Rating freshness: %1 (%2). Devices found: %3.
+␞
+local database
+␞
+Rating freshness: %1 (%2).
+␞
+Catalog date unknown. Ratings are not claimed as updated today.
+␞
+Market relevance tier list
+␞
+Components have not been read yet. Press «Detect again» or run a scan first. 
+␞
+Detected. Performance rating does not apply to this device class.
+␞
+Manufacturer: %1
+
+␞
+Model: %1
+
+␞
+
+Specifications
+• %1
+
+␞
+
+Detection source: %1
+
+␞
+
+Rating explanation
+%1
+
+Compared to modern alternatives
+%2
+
+
+␞
+
+This is a detected device. A gaming tier is not assigned because 
+␞
+
+
+A device missing from the list means it was not detected, not that it is faulty.
+␞
+Close
+␞
+Laptop information
+␞
+Refresh
+␞
+Only information Windows could provide is shown. An empty field means no data, not a hidden spec.
+␞
+Collection is not finished yet or data is unavailable.
+␞
+
+Cores: %1, threads: %2
+␞
+
+Base frequency: %1 MHz
+␞
+
+Current frequency: %1 MHz
+␞
+
+Max frequency: %1 MHz
+␞
+
+Windows status: %1
+␞
+
+Available: %1
+␞
+
+In use: %1
+␞
+
+Modules: %1
+␞
+
+Driver: %1
+␞
+Graphics adapter
+␞
+System
+␞
+BIOS
+␞
+, free %1
+␞
+
+Cycles: %1.
+␞
+Scan History
+␞
+Completed laptop scans on this computer. History stays on this device.
+␞
+No scans yet.
+␞
+Laptop scan — %1
+␞
+Pre-purchase diagnostics
+␞
+Scan
+␞
+Settings
+␞
+Local check • no cloud
+␞
+AUTOMATIC DIAGNOSTICS  •  COMPONENT TIER LIST
+␞
+Check your laptop before you buy
+␞
+The app first collects available Windows data. Then you inspect the screen, keyboard, 
+␞
+Clear steps
+␞
+Honest data
+␞
+Final report
+␞
+Each check explains what to do and what a normal result looks like.
+␞
+The app does not invent temperatures or mark a part healthy without a check.
+␞
+After diagnostics you can save a PDF with results, notes and recommendations.
+␞
+You can skip and return. NOT TESTED is not treated as GOOD.
+␞
+Back to sections
+␞
+Go to report
+␞
+Additional comments for this check
+␞
+User grades are subjective and are not hardware diagnostics.
+␞
+Previous
+␞
+Next
+␞
+<b>What fault we look for</b><br>%1<br><br>
+␞
+</ol><b>What you should see</b><br>%1<br><br>
+␞
+<br><br><b>Important</b><br>%1
+␞
+Open display test
+␞
+Fullscreen fields. Esc — exit. Left/right — change color.
+␞
+Press physical keys. RU/EN should not interfere. 
+␞
+Try both channels, then left and right separately.
+␞
+Record a few words and play the recording back.
+␞
+USB left
+␞
+USB right
+␞
+HDMI / video out
+␞
+Audio jack
+␞
+Charging port
+␞
+Inspect visually. Set a grade after the instructions.
+␞
+Main keys
+␞
+interactive touchpad test
+␞
+Scroll
+␞
+Test sound played
+␞
+Qt Multimedia / Windows audio device
+␞
+Microphone recording
+␞
+Camera preview
+␞
+started
+␞
+not started
+␞
+manual port mark
+␞
+Rescan
+␞
+More about issues
+␞
+Save report
+␞
+Export PDF
+␞
+Overall result: %1
+␞
+Condition score: %1 / 100
+Diagnostics completeness: %2% (separate from condition score)
+
+␞
+Diagnostics completeness
+␞
+
+
+Confirmed issues:
+• %1
+␞
+
+
+No confirmed critical faults.
+␞
+
+
+Suspected notes / wear:
+• %1
+␞
+Why this grade was assigned
+␞
+• %1: %2
+  %3, impact: %4%5
+
+␞
+
+Total points deducted: %1. Final: %2 / 100.
+␞
+How points were added and removed
+␞
+LISTING AND ACTUAL COMPONENTS DO NOT MATCH
+
+
+␞
+• %1
+  Claimed: %2
+  Detected: %3
+  Difference: %4
+  Why it matters: %5
+  Recommendation: %6
+
+
+␞
+A configuration mismatch is not a hardware fault by itself.
+␞
+Configuration mismatch
+␞
+• %1 — %2 (claimed: %3; detected: %4)
+
+␞
+Comparison with listing
+␞
+Detected faults
+␞
+No confirmed critical faults in automatic checks. 
+␞
+Component: %1
+Issue: %2
+Data: %3
+Severity: %4
+Confidence: %5
+
+␞
+
+Wear formula: (1 − Full Charge Capacity / Design Capacity) × 100
+␞
+unavailable (0 is not shown)
+␞
+Check was not run. This is not a fault.
+␞
+Collection status: not performed
+Time: —
+Analysis method: not applied
+
+␞
+auto collection done, system fields present
+␞
+auto collection attempted, some fields unavailable
+␞
+fields present (manual or mixed input)
+␞
+Collection status: %1
+
+␞
+Collected at: %1
+
+␞
+Windows snapshot: %1
+
+␞
+Analysis method: %1
+
+␞
+see module criteria
+␞
+Reason for status «%1»: %2
+
+
+␞
+Collection messages:
+%1
+
+
+␞
+Collected values: none. Missing data is not filled with fake numbers.
+␞
+Collected values:
+
+␞
+• %1 = %2%3
+  source: %4; collection: %5
+
+␞
+Data from Windows API, WMI, DXGI, and IOCTL. GOOD is not assigned here just for detecting a device.
+␞
+GOOD / MEDIUM / BAD grades are set by the user. This is subjective inspection, not the app's hardware verdict.
+␞
+Untested components (not a fault)
+␞
+Warnings
+␞
+Recommendations
+␞
+Could not save the HTML report.
+␞
+Report saved:
+%1
+␞
+Could not save the PDF.
+␞
+PDF saved:
+%1
+␞
+Check sections
+␞
+Automatic checks run on their own. Manual ones follow instructions with a GOOD / MEDIUM / BAD grade. 
+␞
+Automatic diagnostics in progress…
+␞
+Cancel
+␞
+%1  •  %2 of %3
+␞
+Automatic diagnostics finished. Interactive sections can be done manually.
+␞
+Not checked yet
+␞
+Details
+␞
+Retry
+␞
+Not tested. GOOD is not assigned automatically.
+␞
+Open instructions
+␞
+Language
+␞
+Smooth interface animations
+␞
+Confirm before exiting the app
+␞
+Folder for PDF reports
+␞
+Browse
+␞
+Charge limit (if known)
+␞
+Set the limit from BIOS or the manufacturer utility if the app did not detect it. 
+␞
+Auto-detect
+␞
+Other
+␞
+LaptopCheck runs locally. Settings are stored on this computer. 
+␞
+Reports folder
+␞
+What to do
+␞
+What is a good result?
+␞
+Getting the result
+␞
+Notes for this check
+␞
+Required keys tested
+␞
+Main keys complete
+␞
+No metrics yet.
+␞
+Press physical keys. RU/EN layout does not matter: the physical key counts, not the letter. 
+␞
+Main keys: %1%
+␞
+Main keys: 0%
+␞
+Open color tests
+␞
+Fullscreen fields: white, black, red, green, blue, gray.
+␞
+Inspection not finished yet
+␞
+No defects, condition is good
+␞
+Backlight bleed or needs attention
+␞
+Dead pixels, bands, or spots — problem
+␞
+Scratches or signs of use
+␞
+Cracks, play, or broken hinges — problem
+␞
+After inspection pick a verdict. Scratches are signs of use, not an automatic «used» label.
+␞
+If automation did not get capacities, enter them from the powercfg report. Wear is calculated only from these.
+␞
+Charge limit not set
+␞
+If you know a charge limit from BIOS or a vendor utility, set it here. This is USER_REPORTED, not VERIFIED and not wear.
+␞
+Step %1 of 6  •  %2
+␞
+Demonstration mode: the wizard works, but some automatic measurements are still being wired. 
+␞
+<b>%1</b><br><br>%2<br><br><b>Why this matters before purchase</b><br>%3
+␞
+<b>What to do</b><ol>
+␞
+<b>What counts as good</b><br>
+␞
+<br><br>%1<br><br><b>Check limitations</b><br>%2
+␞
+<b>Getting the result</b><br>%1<br><br>%2
+␞
+Collect metrics automatically
+␞
+Finish check
+␞
+Go to analysis
+␞
+<b>%1</b><br><br>%2<br><br>%3
+␞
+Section check complete. You can repeat it, continue, or return to the section list.
+␞
+Repeat check
+␞
+Next check
+␞
+A test tone is generated in software. Judge by ear.
+␞
+Both channels
+␞
+Left
+␞
+Right
+␞
+Record 3 seconds
+␞
+Play recording
+␞
+Windows audio output is unavailable. We do not substitute a fake result.
+␞
+both channels
+␞
+left channel
+␞
+right channel
+␞
+Playing test tone: %1.
+␞
+Playback finished. Listen for crackling and balance.
+␞
+Windows microphone is unavailable. We do not substitute a fake recording.
+␞
+Could not start recording.
+␞
+Recording for 3 seconds. Speak into the microphone.
+␞
+Recording ready. Press «Play recording».
+␞
+Recording buffer is empty.
+␞
+Record audio first.
+␞
+No audio output to play the recording.
+␞
+Playing your recording. Listen for noise and dropouts.
+␞
+Preview comes from the Windows camera. The image is not faked.
+␞
+Open preview
+␞
+Stop
+␞
+Windows did not expose a video device. We do not show a fake frame.
+␞
+Camera did not start: %1. Check the shutter and Windows permissions.
+␞
+Preview: %1. Cover the lens with your palm — the picture should darken.
+␞
+LaptopCheck — display test
+␞
+White
+␞
+Look for dark spots and patches.
+␞
+Black
+␞
+Look for backlight bleed and bright pixels.
+␞
+Red
+␞
+Look for pixels of a different color.
+␞
+Green
+␞
+Blue
+␞
+Gray
+␞
+%1  •  %2 / %3
+%4
+Space or click — next color, Esc — exit
+␞
+GOOD
+all normal
+␞
+MEDIUM
+minor issues
+␞
+BAD
+defect found
+␞
+NOT TESTED
+skip
+␞
+Finish keyboard test
+␞
+Main keys: %1 of %2. AUTOMATIC: %3. USER_REPORTED: %4.
+␞
+Main key check complete.
+␞
+If a key was pressed but did not light up, click it on the layout — that is USER_REPORTED.
+␞
+Touchpad area
+Move the cursor, click, scroll with the wheel or two fingers.
+
+␞
+Sound check, crackle, channel balance, and microphone recording.
+␞
+Camera image, shutter, and Windows access.
+␞
+Capacity, wear, and battery behavior on AC and battery power.
+␞
+Power
+␞
+Processor (CPU)
+␞
+Model, cores, frequencies, and device state from Windows.
+␞
+Performance
+␞
+Laptop overview
+␞
+Model, manufacturer, OS, and cross-check with the seller listing.
+␞
+BIOS version, serial number, and cross-check of system data.
+␞
+Fan noise, heat, vents, and safe limits for checking.
+␞
+Reliability
+␞
+Dead pixels, backlight bleed, uniformity, and color fill tests.
+␞
+Display and input
+␞
+Graphics (GPU)
+␞
+Model, DXGI video memory, driver, and Windows device status.
+␞
+Interactive key check: presses highlight on the on-screen keyboard.
+␞
+Cursor movement, clicks, gestures, and press zones.
+␞
+System memory (RAM)
+␞
+Capacity, usage, modules, and Windows Memory Diagnostic result if present.
+␞
+Network
+␞
+Wi-Fi and Ethernet adapters, drivers, and device errors.
+␞
+Step-by-step USB, HDMI, audio, and other ports with per-port marks.
+␞
+Chassis and physical condition
+␞
+Hinges, lid, fasteners, impact marks, and other external defects.
+␞
+Model, capacity, free space, type, and available Windows SMART/health metrics.
+␞
+Windows and crashes
+␞
+OS version, devices with errors, and critical log events.
