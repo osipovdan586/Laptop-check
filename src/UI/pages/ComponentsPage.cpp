@@ -178,7 +178,8 @@ ComponentsPage::ComponentsPage(DiagnosticEngine *engine, QWidget *parent)
     root->setSpacing(12);
 
     auto *header = new QHBoxLayout;
-    auto *back = new QPushButton(I18n::t("Back"));
+    auto *back = new QPushButton(I18n::t("← Back"));
+    back->setObjectName(QStringLiteral("Back"));
     auto *title = new QLabel(I18n::t("Components"));
     title->setObjectName(QStringLiteral("PageTitle"));
     auto *reload = new QPushButton(I18n::t("Detect again"));

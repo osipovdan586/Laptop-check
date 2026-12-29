@@ -24,7 +24,8 @@ SettingsPage::SettingsPage(AppSettings *settings, QWidget *parent)
     root->setSpacing(16);
 
     auto *header = new QHBoxLayout;
-    auto *back = new QPushButton(I18n::t("Back"));
+    auto *back = new QPushButton(I18n::t("← Back"));
+    back->setObjectName(QStringLiteral("Back"));
     auto *title = new QLabel(I18n::t("Settings"));
     title->setObjectName(QStringLiteral("PageTitle"));
     header->addWidget(back);

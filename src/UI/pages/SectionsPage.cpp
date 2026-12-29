@@ -23,7 +23,8 @@ SectionsPage::SectionsPage(DiagnosticEngine *engine, QWidget *parent)
     root->setSpacing(16);
 
     auto *header = new QHBoxLayout;
-    auto *back = new QPushButton(I18n::t("Back"));
+    auto *back = new QPushButton(I18n::t("← Back"));
+    back->setObjectName(QStringLiteral("Back"));
     auto *title = new QLabel(I18n::t("Check sections"));
     title->setObjectName(QStringLiteral("PageTitle"));
     auto *manual = new QPushButton(I18n::t("Manual checks"));

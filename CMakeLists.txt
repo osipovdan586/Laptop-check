@@ -52,6 +52,10 @@ set(LAPTOPCHECK_SOURCES
     src/KeyboardTests/KeyboardTests.h
     src/KeyboardTests/KeyboardMap.cpp
     src/KeyboardTests/KeyboardMap.h
+    src/KeyboardTests/KeyboardLayout.cpp
+    src/KeyboardTests/KeyboardLayout.h
+    src/KeyboardTests/KeyboardRawInput.cpp
+    src/KeyboardTests/KeyboardRawInput.h
     src/AudioTests/AudioTests.cpp
     src/AudioTests/AudioTests.h
     src/PhysicalInspection/PhysicalInspection.cpp
@@ -106,6 +110,8 @@ set(LAPTOPCHECK_SOURCES
 
     src/UI/Theme.cpp
     src/UI/Theme.h
+    src/UI/UiIcons.cpp
+    src/UI/UiIcons.h
     src/UI/MainWindow.cpp
     src/UI/MainWindow.h
     src/UI/pages/HomePage.cpp
@@ -128,6 +134,16 @@ set(LAPTOPCHECK_SOURCES
     src/UI/pages/ManualPage.h
     src/UI/pages/ComponentsPage.cpp
     src/UI/pages/ComponentsPage.h
+    src/UI/widgets/AppSidebar.cpp
+    src/UI/widgets/AppSidebar.h
+    src/UI/widgets/UiCard.cpp
+    src/UI/widgets/UiCard.h
+    src/UI/widgets/MetricTile.cpp
+    src/UI/widgets/MetricTile.h
+    src/UI/widgets/PageHeader.cpp
+    src/UI/widgets/PageHeader.h
+    src/UI/widgets/ScanRow.cpp
+    src/UI/widgets/ScanRow.h
     src/UI/widgets/GradeBar.cpp
     src/UI/widgets/GradeBar.h
     src/UI/widgets/AudioProbe.cpp
@@ -357,6 +373,10 @@ qt_add_executable(LaptopCheckKeyboardTests
     tests/KeyboardMapTests.cpp
     src/KeyboardTests/KeyboardMap.cpp
     src/KeyboardTests/KeyboardMap.h
+    src/KeyboardTests/KeyboardLayout.cpp
+    src/KeyboardTests/KeyboardLayout.h
+    src/i18n/I18n.cpp
+    src/i18n/I18n.h
 )
 
 target_include_directories(LaptopCheckKeyboardTests PRIVATE

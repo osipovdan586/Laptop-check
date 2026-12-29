@@ -133,6 +133,8 @@ const QVector<KeyboardPhysicalKey> &catalog()
         key("Apostrophe", QStringLiteral("'"), 0x28, false, 0xDE, Qt::Key_Apostrophe, true, ru(kRuE)),
         key("Enter", QStringLiteral("Enter"), 0x1C, false, 0x0D, Qt::Key_Return, true, {Qt::Key_Enter}),
 
+        key("IntlBackslash", QStringLiteral("<>"), 0x56, false, 0xE2, Qt::Key_Bar, false),
+
         key("ShiftLeft", QStringLiteral("Shift"), 0x2A, false, 0xA0, Qt::Key_Shift),
         key("KeyZ", QStringLiteral("Z"), 0x2C, false, 0x5A, Qt::Key_Z, true, ru(kRuYa)),
         key("KeyX", QStringLiteral("X"), 0x2D, false, 0x58, Qt::Key_X, true, ru(kRuChe)),
@@ -211,66 +213,81 @@ QVector<KeyboardPhysicalKey> KeyboardMap::allKeys()
     return catalog();
 }
 
+void KeyboardMap::decodeScanCode(quint32 nativeScanCode, quint8 &scan, bool &extended)
+{
+    extended = (nativeScanCode & 0x100u) != 0 || (nativeScanCode & 0xE000u) != 0;
+    scan = static_cast<quint8>(nativeScanCode & 0xFFu);
+    if (extended && (nativeScanCode & 0xFFu) == 0u && nativeScanCode > 0x100u) {
+        scan = static_cast<quint8>((nativeScanCode >> 8) & 0xFFu);
+    }
+}
+
+quint32 KeyboardMap::physicalKeyToken(quint8 scan, bool extended)
+{
+    return packScan(scan, extended);
+}
+
 std::optional<KeyboardPhysicalKey> KeyboardMap::resolve(quint32 scanCode,
                                                         bool extended,
                                                         quint32 virtualKey,
                                                         int qtKey)
 {
     const auto &keys = catalog();
-    const quint8 scan = static_cast<quint8>(scanCode & 0xFFu);
+    quint8 scan = 0;
     bool useExtended = extended;
-    if (scanCode & 0x100u) {
+    if (scanCode <= 0xFFu) {
+        scan = static_cast<quint8>(scanCode);
+    } else {
+        decodeScanCode(scanCode, scan, useExtended);
+    }
+    if (extended) {
         useExtended = true;
     }
 
+    auto byScan = [&](quint8 code, bool ext) -> std::optional<KeyboardPhysicalKey> {
+        const auto it = scanIndex().constFind(packScan(code, ext));
+        if (it == scanIndex().cend()) {
+            return std::nullopt;
+        }
+        return keys[*it];
+    };
+
     if (virtualKey == 0x90) {
-        return keys[scanIndex().value(packScan(0x45, true))];
+        return byScan(0x45, true);
     }
-    if (virtualKey == 0x13 || qtKey == Qt::Key_Pause) {
-        return keys[scanIndex().value(packScan(0x45, false))];
+    if (virtualKey == 0x13) {
+        return byScan(0x45, false);
     }
-    if (virtualKey == 0x2C || qtKey == Qt::Key_Print) {
-        return keys[scanIndex().value(packScan(0x37, true))];
-    }
-
-    const auto scanIt = scanIndex().constFind(packScan(scan, useExtended));
-    if (scanIt != scanIndex().cend()) {
-        return keys[*scanIt];
+    if (virtualKey == 0x2C && scan == 0) {
+        return byScan(0x37, true);
     }
 
-    if (virtualKey == 0x10 || virtualKey == 0xA0 || virtualKey == 0xA1) {
-        if (scan == 0x36) {
-            return keys[scanIndex().value(packScan(0x36, false))];
-        }
-        if (scan == 0x2A || virtualKey == 0xA0) {
-            return keys[scanIndex().value(packScan(0x2A, false))];
-        }
-        if (virtualKey == 0xA1) {
-            return keys[scanIndex().value(packScan(0x36, false))];
-        }
-    }
-    if (virtualKey == 0x11 || virtualKey == 0xA2 || virtualKey == 0xA3) {
-        if (useExtended || virtualKey == 0xA3) {
-            return keys[scanIndex().value(packScan(0x1D, true))];
-        }
-        return keys[scanIndex().value(packScan(0x1D, false))];
-    }
-    if (virtualKey == 0x12 || virtualKey == 0xA4 || virtualKey == 0xA5) {
-        if (useExtended || virtualKey == 0xA5) {
-            return keys[scanIndex().value(packScan(0x38, true))];
-        }
-        return keys[scanIndex().value(packScan(0x38, false))];
-    }
-
-    if (virtualKey != 0) {
-        for (const KeyboardPhysicalKey &item : keys) {
-            if (item.virtualKey == virtualKey) {
-                return item;
-            }
+    if (scan != 0) {
+        if (std::optional<KeyboardPhysicalKey> hit = byScan(scan, useExtended)) {
+            return hit;
         }
     }
 
-    if (qtKey != 0) {
+    if (virtualKey == 0xA0 || virtualKey == 0x10) {
+        return byScan(0x2A, false);
+    }
+    if (virtualKey == 0xA1) {
+        return byScan(0x36, false);
+    }
+    if (virtualKey == 0xA2 || (virtualKey == 0x11 && !useExtended)) {
+        return byScan(0x1D, false);
+    }
+    if (virtualKey == 0xA3) {
+        return byScan(0x1D, true);
+    }
+    if (virtualKey == 0xA4 || virtualKey == 0x12) {
+        return byScan(0x38, false);
+    }
+    if (virtualKey == 0xA5) {
+        return byScan(0x38, true);
+    }
+
+    if (scan == 0 && virtualKey == 0 && qtKey != 0) {
         for (const KeyboardPhysicalKey &item : keys) {
             if (item.qtKey == qtKey || item.altQtKeys.contains(qtKey)) {
                 return item;

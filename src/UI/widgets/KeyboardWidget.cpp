@@ -1,9 +1,15 @@
 #include "UI/widgets/KeyboardWidget.h"
 
+#include "KeyboardTests/KeyboardRawInput.h"
 #include "i18n/I18n.h"
 
 #include <QApplication>
+#include <QCheckBox>
+#include <QComboBox>
+#include <QDateTime>
 #include <QEvent>
+#include <QGridLayout>
+#include <QHBoxLayout>
 #include <QHideEvent>
 #include <QKeyEvent>
 #include <QLabel>
@@ -13,6 +19,7 @@
 #include <QResizeEvent>
 #include <QShowEvent>
 #include <QSizePolicy>
+#include <QVBoxLayout>
 
 #ifdef Q_OS_WIN
 #ifndef WIN32_LEAN_AND_MEAN
@@ -22,34 +29,139 @@
 #endif
 
 namespace lc {
+namespace {
+
+constexpr qreal kCols = 23.0;
+constexpr qreal kRows = 6.8;
+
+} // namespace
 
 KeyboardWidget::KeyboardWidget(QWidget *parent)
     : QWidget(parent)
 {
+    m_options = KeyboardLayout::optionsForFormat(KeyboardFormat::Laptop);
     setFocusPolicy(Qt::StrongFocus);
     setAttribute(Qt::WA_InputMethodEnabled, false);
     setAttribute(Qt::WA_KeyCompression, false);
-    setMinimumHeight(420);
+    setMinimumHeight(520);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    buildLayout();
 
-    m_status = new QLabel(this);
+    auto *root = new QVBoxLayout(this);
+    root->setContentsMargins(0, 0, 0, 0);
+    root->setSpacing(8);
+
+    auto *toolbar = new QHBoxLayout;
+    toolbar->setSpacing(8);
+    m_formatCombo = new QComboBox;
+    for (KeyboardFormat fmt : KeyboardLayout::selectableFormats()) {
+        m_formatCombo->addItem(KeyboardLayout::formatLabel(fmt), static_cast<int>(fmt));
+    }
+    m_formatCombo->setCurrentIndex(m_formatCombo->findData(static_cast<int>(m_options.format)));
+
+    m_stdCombo = new QComboBox;
+    m_stdCombo->addItem(QStringLiteral("ANSI"), static_cast<int>(KeyboardStd::ANSI));
+    m_stdCombo->addItem(QStringLiteral("ISO"), static_cast<int>(KeyboardStd::ISO));
+
+    toolbar->addWidget(new QLabel(I18n::t("Layout")));
+    toolbar->addWidget(m_formatCombo, 1);
+    toolbar->addWidget(m_stdCombo);
+
+    m_customPanel = new QWidget;
+    auto *custom = new QGridLayout(m_customPanel);
+    custom->setContentsMargins(0, 0, 0, 0);
+    m_fnRow = new QCheckBox(I18n::t("Function row (F1–F12)"));
+    m_mainBlock = new QCheckBox(I18n::t("Main block"));
+    m_navigation = new QCheckBox(I18n::t("Navigation"));
+    m_arrows = new QCheckBox(I18n::t("Arrow cluster"));
+    m_numPad = new QCheckBox(I18n::t("NumPad"));
+    m_additional = new QCheckBox(I18n::t("Additional keys"));
+    custom->addWidget(m_fnRow, 0, 0);
+    custom->addWidget(m_mainBlock, 0, 1);
+    custom->addWidget(m_navigation, 1, 0);
+    custom->addWidget(m_arrows, 1, 1);
+    custom->addWidget(m_numPad, 2, 0);
+    custom->addWidget(m_additional, 2, 1);
+    m_customPanel->setVisible(false);
+
+    m_stats = new QLabel;
+    m_stats->setObjectName(QStringLiteral("Muted"));
+    m_stats->setWordWrap(true);
+
+    m_status = new QLabel;
     m_status->setWordWrap(true);
     m_status->setObjectName(QStringLiteral("Muted"));
-    m_status->setFocusPolicy(Qt::NoFocus);
 
-    m_finish = new QPushButton(I18n::t("Finish keyboard test"), this);
+    m_finish = new QPushButton(I18n::t("Finish keyboard test"));
     m_finish->setFocusPolicy(Qt::NoFocus);
     connect(m_finish, &QPushButton::clicked, this, [this]() {
         stopCapture();
         emit finished();
     });
-    updateStatus();
+
+    m_controls = new QWidget;
+    auto *controlsLayout = new QVBoxLayout(m_controls);
+    controlsLayout->setContentsMargins(8, 0, 8, 8);
+    controlsLayout->addLayout(toolbar);
+    controlsLayout->addWidget(m_customPanel);
+    controlsLayout->addWidget(m_stats);
+    controlsLayout->addWidget(m_status);
+    controlsLayout->addWidget(m_finish);
+
+    root->addStretch(1);
+    root->addWidget(m_controls, 0);
+
+    connect(m_formatCombo, &QComboBox::currentIndexChanged, this, [this]() { rebuildFromOptions(); });
+    connect(m_stdCombo, &QComboBox::currentIndexChanged, this, [this]() { rebuildFromOptions(); });
+    for (QCheckBox *box : {m_fnRow, m_mainBlock, m_navigation, m_arrows, m_numPad, m_additional}) {
+        connect(box, &QCheckBox::toggled, this, [this]() { rebuildFromOptions(); });
+    }
+
+    rebuildFromOptions();
 }
 
 KeyboardWidget::~KeyboardWidget()
 {
     stopCapture();
+}
+
+void KeyboardWidget::rebuildFromOptions()
+{
+    const auto fmt = static_cast<KeyboardFormat>(m_formatCombo->currentData().toInt());
+    m_options = KeyboardLayout::optionsForFormat(fmt);
+    m_options.format = fmt;
+    m_options.standard = static_cast<KeyboardStd>(m_stdCombo->currentData().toInt());
+    m_customPanel->setVisible(fmt == KeyboardFormat::Custom);
+    if (fmt == KeyboardFormat::Custom) {
+        m_options.functionRow = m_fnRow->isChecked();
+        m_options.mainBlock = m_mainBlock->isChecked();
+        m_options.navigation = m_navigation->isChecked();
+        m_options.arrows = m_arrows->isChecked();
+        m_options.numPad = m_numPad->isChecked();
+        m_options.additional = m_additional->isChecked();
+    } else {
+        m_fnRow->setChecked(m_options.functionRow);
+        m_mainBlock->setChecked(m_options.mainBlock);
+        m_navigation->setChecked(m_options.navigation);
+        m_arrows->setChecked(m_options.arrows);
+        m_numPad->setChecked(m_options.numPad);
+        m_additional->setChecked(m_options.additional);
+    }
+
+    m_layoutIds.clear();
+    for (const QString &id : KeyboardLayout::visibleKeyIds(m_options)) {
+        m_layoutIds.insert(id);
+    }
+    m_requiredIds = KeyboardLayout::requiredKeyIds(m_options);
+    buildLayout();
+    updateStatus();
+    update();
+}
+
+QString KeyboardWidget::layoutSummary() const
+{
+    return QStringLiteral("%1 (%2)")
+        .arg(KeyboardLayout::formatLabel(m_options.format),
+             m_options.standard == KeyboardStd::ISO ? QStringLiteral("ISO") : QStringLiteral("ANSI"));
 }
 
 void KeyboardWidget::reset()
@@ -66,7 +178,10 @@ int KeyboardWidget::testedCount() const
 {
     int count = 0;
     for (const KeyCap &cap : m_keys) {
-        if (cap.source != KeyTestSource::None) {
+        if (cap.source != KeyTestSource::None && cap.source != KeyTestSource::Problematic) {
+            ++count;
+        }
+        if (cap.source == KeyTestSource::Problematic) {
             ++count;
         }
     }
@@ -80,20 +195,29 @@ int KeyboardWidget::totalCount() const
 
 int KeyboardWidget::requiredCount() const
 {
-    int count = 0;
-    for (const KeyCap &cap : m_keys) {
-        if (cap.spec.required) {
-            ++count;
-        }
-    }
-    return count;
+    return m_requiredIds.size();
+}
+
+bool KeyboardWidget::isLayoutKey(const QString &id) const
+{
+    return m_layoutIds.contains(id);
+}
+
+bool KeyboardWidget::isRequiredKey(const QString &id) const
+{
+    return m_requiredIds.contains(id);
 }
 
 int KeyboardWidget::requiredTestedCount() const
 {
     int count = 0;
-    for (const KeyCap &cap : m_keys) {
-        if (cap.spec.required && cap.source != KeyTestSource::None) {
+    for (const QString &id : m_requiredIds) {
+        const int idx = indexById(id);
+        if (idx < 0) {
+            continue;
+        }
+        const KeyCap &cap = m_keys[idx];
+        if (cap.source != KeyTestSource::None) {
             ++count;
         }
     }
@@ -122,6 +246,28 @@ int KeyboardWidget::userReportedCount() const
     return count;
 }
 
+int KeyboardWidget::notTestedCount() const
+{
+    int count = 0;
+    for (const KeyCap &cap : m_keys) {
+        if (cap.source == KeyTestSource::None) {
+            ++count;
+        }
+    }
+    return count;
+}
+
+int KeyboardWidget::problematicCount() const
+{
+    int count = 0;
+    for (const KeyCap &cap : m_keys) {
+        if (cap.source == KeyTestSource::Problematic) {
+            ++count;
+        }
+    }
+    return count;
+}
+
 bool KeyboardWidget::requiredComplete() const
 {
     return requiredCount() > 0 && requiredTestedCount() >= requiredCount();
@@ -138,18 +284,23 @@ int KeyboardWidget::progressPercent() const
 
 void KeyboardWidget::addCap(const QString &id, qreal x, qreal y, qreal w, qreal h)
 {
+    if (!isLayoutKey(id)) {
+        return;
+    }
     for (const KeyboardPhysicalKey &spec : KeyboardMap::allKeys()) {
-        if (spec.id == id) {
-            KeyCap cap;
-            cap.spec = spec;
-            cap.x = x;
-            cap.y = y;
-            cap.w = w;
-            cap.h = h;
-            m_index.insert(id, m_keys.size());
-            m_keys.push_back(cap);
-            return;
+        if (spec.id != id) {
+            continue;
         }
+        KeyCap cap;
+        cap.spec = spec;
+        cap.x = x;
+        cap.y = y;
+        cap.w = w;
+        cap.h = h;
+        cap.layoutRequired = isRequiredKey(id);
+        m_index.insert(id, m_keys.size());
+        m_keys.push_back(cap);
+        return;
     }
 }
 
@@ -158,95 +309,109 @@ void KeyboardWidget::buildLayout()
     m_keys.clear();
     m_index.clear();
 
-    addCap(QStringLiteral("Escape"), 0, 0);
-    const char *fkeys[] = {"F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"};
-    for (int i = 0; i < 12; ++i) {
-        addCap(QString::fromLatin1(fkeys[i]), 1.2 + i, 0);
+    if (!m_options.numPad) {
+        addCap(QStringLiteral("Escape"), 0, 0);
+        const char *fkeys[] = {"F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"};
+        for (int i = 0; i < 12; ++i) {
+            addCap(QString::fromLatin1(fkeys[i]), 1.15 + i, 0);
+        }
+        addCap(QStringLiteral("PrintScreen"), 13.6, 0, 1.0);
+        addCap(QStringLiteral("ScrollLock"), 14.7, 0, 1.0);
+        addCap(QStringLiteral("Pause"), 15.8, 0, 1.1);
+    } else {
+        addCap(QStringLiteral("Escape"), 0, 0);
+        const char *fkeys[] = {"F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"};
+        for (int i = 0; i < 12; ++i) {
+            addCap(QString::fromLatin1(fkeys[i]), 1.2 + i, 0);
+        }
     }
-    addCap(QStringLiteral("PrintScreen"), 13.6, 0, 1.1);
-    addCap(QStringLiteral("ScrollLock"), 14.8, 0, 1.1);
-    addCap(QStringLiteral("Pause"), 16.0, 0, 1.2);
 
     const char *row1[] = {"Grave", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6",
                           "Digit7", "Digit8", "Digit9", "Digit0", "Minus", "Equal"};
     for (int i = 0; i < 13; ++i) {
-        addCap(QString::fromLatin1(row1[i]), i, 1.3);
+        addCap(QString::fromLatin1(row1[i]), i, 1.15);
     }
-    addCap(QStringLiteral("Backspace"), 13, 1.3, 2.0);
-    addCap(QStringLiteral("Insert"), 15.4, 1.3, 0.9);
-    addCap(QStringLiteral("Home"), 16.4, 1.3, 0.9);
-    addCap(QStringLiteral("PageUp"), 17.4, 1.3, 0.9);
+    addCap(QStringLiteral("Backspace"), 13, 1.15, 2.0);
+    addCap(QStringLiteral("Insert"), 15.5, 1.15, 0.95);
+    addCap(QStringLiteral("Home"), 16.55, 1.15, 0.95);
+    addCap(QStringLiteral("PageUp"), 17.6, 1.15, 0.95);
 
-    addCap(QStringLiteral("Tab"), 0, 2.4, 1.5);
+    addCap(QStringLiteral("Tab"), 0, 2.2, 1.5);
     const char *row2[] = {"KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY", "KeyU", "KeyI",
                           "KeyO", "KeyP", "BracketLeft", "BracketRight"};
     for (int i = 0; i < 12; ++i) {
-        addCap(QString::fromLatin1(row2[i]), 1.5 + i, 2.4);
+        addCap(QString::fromLatin1(row2[i]), 1.55 + i, 2.2);
     }
-    addCap(QStringLiteral("Backslash"), 13.5, 2.4, 1.5);
-    addCap(QStringLiteral("Delete"), 15.4, 2.4, 0.9);
-    addCap(QStringLiteral("End"), 16.4, 2.4, 0.9);
-    addCap(QStringLiteral("PageDown"), 17.4, 2.4, 0.9);
+    addCap(QStringLiteral("Backslash"), 13.55, 2.2, 1.45);
+    addCap(QStringLiteral("IntlBackslash"), 1.2, 4.35, 0.8);
+    addCap(QStringLiteral("Delete"), 15.5, 2.2, 0.95);
+    addCap(QStringLiteral("End"), 16.55, 2.2, 0.95);
+    addCap(QStringLiteral("PageDown"), 17.6, 2.2, 0.95);
 
-    addCap(QStringLiteral("CapsLock"), 0, 3.5, 1.8);
+    addCap(QStringLiteral("CapsLock"), 0, 3.25, 1.8);
     const char *row3[] = {"KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK",
                           "KeyL", "Semicolon", "Apostrophe"};
     for (int i = 0; i < 11; ++i) {
-        addCap(QString::fromLatin1(row3[i]), 1.8 + i, 3.5);
+        addCap(QString::fromLatin1(row3[i]), 1.85 + i, 3.25);
     }
-    addCap(QStringLiteral("Enter"), 12.8, 3.5, 2.2);
+    addCap(QStringLiteral("Enter"), 12.85, 3.25, 2.15);
 
-    addCap(QStringLiteral("ShiftLeft"), 0, 4.6, 2.2);
+    addCap(QStringLiteral("ShiftLeft"), 0, 4.35, 2.15);
     const char *row4[] = {"KeyZ", "KeyX", "KeyC", "KeyV", "KeyB", "KeyN", "KeyM",
                           "Comma", "Period", "Slash"};
     for (int i = 0; i < 10; ++i) {
-        addCap(QString::fromLatin1(row4[i]), 2.2 + i, 4.6);
+        addCap(QString::fromLatin1(row4[i]), 2.2 + i, 4.35);
     }
-    addCap(QStringLiteral("ShiftRight"), 12.2, 4.6, 2.8);
+    addCap(QStringLiteral("ShiftRight"), 12.2, 4.35, 2.8);
 
-    addCap(QStringLiteral("CtrlLeft"), 0, 5.7, 1.4);
-    addCap(QStringLiteral("WinLeft"), 1.4, 5.7, 1.3);
-    addCap(QStringLiteral("AltLeft"), 2.7, 5.7, 1.3);
-    addCap(QStringLiteral("Space"), 4.0, 5.7, 6.2);
-    addCap(QStringLiteral("AltRight"), 10.2, 5.7, 1.3);
-    addCap(QStringLiteral("CtrlRight"), 11.5, 5.7, 1.5);
-    addCap(QStringLiteral("Left"), 13.2, 5.7, 0.9);
-    addCap(QStringLiteral("Up"), 14.2, 5.15, 0.9);
-    addCap(QStringLiteral("Down"), 14.2, 5.7, 0.9);
-    addCap(QStringLiteral("Right"), 15.2, 5.7, 0.9);
+    addCap(QStringLiteral("CtrlLeft"), 0, 5.45, 1.35);
+    addCap(QStringLiteral("WinLeft"), 1.4, 5.45, 1.2);
+    addCap(QStringLiteral("AltLeft"), 2.65, 5.45, 1.2);
+    addCap(QStringLiteral("Space"), 3.9, 5.45, 6.0);
+    addCap(QStringLiteral("AltRight"), 10.0, 5.45, 1.2);
+    addCap(QStringLiteral("WinRight"), 11.25, 5.45, 1.2);
+    addCap(QStringLiteral("Menu"), 12.5, 5.45, 1.0);
+    addCap(QStringLiteral("CtrlRight"), 13.55, 5.45, 1.35);
 
-    addCap(QStringLiteral("NumLock"), 18.6, 1.3, 0.9);
-    addCap(QStringLiteral("NumDiv"), 19.6, 1.3, 0.9);
-    addCap(QStringLiteral("NumMul"), 20.6, 1.3, 0.9);
-    addCap(QStringLiteral("NumSub"), 21.6, 1.3, 0.9);
-    addCap(QStringLiteral("Num7"), 18.6, 2.4, 0.9);
-    addCap(QStringLiteral("Num8"), 19.6, 2.4, 0.9);
-    addCap(QStringLiteral("Num9"), 20.6, 2.4, 0.9);
-    addCap(QStringLiteral("NumAdd"), 21.6, 2.4, 0.9, 2.1);
-    addCap(QStringLiteral("Num4"), 18.6, 3.5, 0.9);
-    addCap(QStringLiteral("Num5"), 19.6, 3.5, 0.9);
-    addCap(QStringLiteral("Num6"), 20.6, 3.5, 0.9);
-    addCap(QStringLiteral("Num1"), 18.6, 4.6, 0.9);
-    addCap(QStringLiteral("Num2"), 19.6, 4.6, 0.9);
-    addCap(QStringLiteral("Num3"), 20.6, 4.6, 0.9);
-    addCap(QStringLiteral("NumEnter"), 21.6, 4.6, 0.9, 2.1);
-    addCap(QStringLiteral("Num0"), 18.6, 5.7, 1.9);
-    addCap(QStringLiteral("NumDecimal"), 20.6, 5.7, 0.9);
+    addCap(QStringLiteral("Up"), 16.55, 4.85, 0.95);
+    addCap(QStringLiteral("Left"), 15.55, 5.45, 0.95);
+    addCap(QStringLiteral("Down"), 16.55, 5.45, 0.95);
+    addCap(QStringLiteral("Right"), 17.6, 5.45, 0.95);
+
+    if (m_options.numPad) {
+        addCap(QStringLiteral("NumLock"), 19.0, 1.15, 0.95);
+        addCap(QStringLiteral("NumDiv"), 20.0, 1.15, 0.95);
+        addCap(QStringLiteral("NumMul"), 21.0, 1.15, 0.95);
+        addCap(QStringLiteral("NumSub"), 22.0, 1.15, 0.95);
+        addCap(QStringLiteral("Num7"), 19.0, 2.2, 0.95);
+        addCap(QStringLiteral("Num8"), 20.0, 2.2, 0.95);
+        addCap(QStringLiteral("Num9"), 21.0, 2.2, 0.95);
+        addCap(QStringLiteral("NumAdd"), 22.0, 2.2, 0.95, 2.0);
+        addCap(QStringLiteral("Num4"), 19.0, 3.25, 0.95);
+        addCap(QStringLiteral("Num5"), 20.0, 3.25, 0.95);
+        addCap(QStringLiteral("Num6"), 21.0, 3.25, 0.95);
+        addCap(QStringLiteral("Num1"), 19.0, 4.35, 0.95);
+        addCap(QStringLiteral("Num2"), 20.0, 4.35, 0.95);
+        addCap(QStringLiteral("Num3"), 21.0, 4.35, 0.95);
+        addCap(QStringLiteral("NumEnter"), 22.0, 4.35, 0.95, 2.05);
+        addCap(QStringLiteral("Num0"), 19.0, 5.45, 1.95);
+        addCap(QStringLiteral("NumDecimal"), 21.0, 5.45, 0.95);
+    }
 }
 
 QRect KeyboardWidget::keyboardArea() const
 {
-    const int chrome = 88;
-    return QRect(0, 0, width(), qMax(120, height() - chrome));
+    const int bottom = m_controls != nullptr ? m_controls->height() : 180;
+    return QRect(0, 0, width(), qMax(220, height() - bottom - 8));
 }
 
 QRectF KeyboardWidget::keyRect(const KeyCap &cap) const
 {
     const QRect area = keyboardArea();
-    const qreal margin = 10;
-    const qreal gap = 4;
-    const qreal cols = 22.8;
-    const qreal rows = 7.0;
+    const qreal margin = 8;
+    const qreal gap = 3;
+    const qreal cols = m_options.numPad ? kCols : 18.8;
+    const qreal rows = kRows;
     const qreal unitW = (area.width() - margin * 2 - gap * (cols - 1)) / cols;
     const qreal unitH = (area.height() - margin * 2 - gap * (rows - 1)) / rows;
     return QRectF(margin + cap.x * (unitW + gap),
@@ -257,50 +422,78 @@ QRectF KeyboardWidget::keyRect(const KeyCap &cap) const
 
 void KeyboardWidget::layoutChrome()
 {
-    const int buttonH = 34;
-    const int statusH = 40;
-    const int margin = 10;
-    if (m_status != nullptr) {
-        m_status->setGeometry(margin, height() - buttonH - statusH - 12, width() - margin * 2, statusH);
-    }
-    if (m_finish != nullptr) {
-        m_finish->setGeometry(margin, height() - buttonH - 6, width() - margin * 2, buttonH);
-    }
+    m_finish->setMaximumWidth(width());
 }
 
 void KeyboardWidget::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);
     layoutChrome();
+    update();
 }
 
 void KeyboardWidget::paintEvent(QPaintEvent *)
 {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
-    painter.fillRect(rect(), QColor("#121722"));
+    const QRect area = keyboardArea();
+    painter.fillRect(area, QColor(QStringLiteral("#0B0D12")));
+
+    painter.setPen(QColor(QStringLiteral("#374151")));
+    painter.drawText(area.adjusted(12, 6, -12, -6),
+                     Qt::AlignTop | Qt::AlignLeft,
+                     I18n::t("Function Row"));
+    painter.drawText(area.adjusted(12, area.height() * 0.16, -area.width() * 0.24, -6),
+                     Qt::AlignTop | Qt::AlignLeft,
+                     I18n::t("Main Block"));
+    painter.drawText(area.adjusted(area.width() * 0.7, area.height() * 0.16, -12, -area.height() * 0.35),
+                     Qt::AlignTop | Qt::AlignLeft,
+                     I18n::t("Navigation"));
+    painter.drawText(area.adjusted(area.width() * 0.7, area.height() * 0.62, -12, -6),
+                     Qt::AlignTop | Qt::AlignLeft,
+                     I18n::t("Arrow Cluster"));
+    if (m_options.numPad) {
+        painter.drawText(area.adjusted(area.width() * 0.78, 6, -6, -6),
+                         Qt::AlignTop | Qt::AlignLeft,
+                         I18n::t("NumPad"));
+    }
 
     for (const KeyCap &cap : m_keys) {
         const QRectF rect = keyRect(cap);
-        const bool tested = cap.source != KeyTestSource::None;
-        const bool user = cap.source == KeyTestSource::UserReported;
-        QColor border = tested ? QColor("#3DDC97") : QColor("#334056");
-        QColor fill = tested ? QColor("#1B3A2C") : QColor("#1C2330");
-        if (user) {
-            border = QColor("#F5C15A");
-            fill = QColor("#3A3220");
+        QColor border(QStringLiteral("#3A4454"));
+        QColor fill(QStringLiteral("#151A24"));
+        QColor text(QStringLiteral("#9CA3AF"));
+        switch (cap.source) {
+        case KeyTestSource::AutomaticallyDetected:
+            border = QColor(QStringLiteral("#10B981"));
+            fill = QColor(QStringLiteral("#0F2A22"));
+            text = QColor(QStringLiteral("#D1FAE5"));
+            break;
+        case KeyTestSource::UserReported:
+            border = QColor(QStringLiteral("#3B82F6"));
+            fill = QColor(QStringLiteral("#16243D"));
+            text = QColor(QStringLiteral("#DBEAFE"));
+            break;
+        case KeyTestSource::Problematic:
+            border = QColor(QStringLiteral("#EF4444"));
+            fill = QColor(QStringLiteral("#2D1518"));
+            text = QColor(QStringLiteral("#FECDD3"));
+            break;
+        case KeyTestSource::None:
+            break;
         }
-        if (!cap.spec.required && !tested) {
-            fill = QColor("#161B24");
-            border = QColor("#2A3344");
+        if (!cap.layoutRequired && cap.source == KeyTestSource::None) {
+            fill = QColor(QStringLiteral("#10141C"));
+            border = QColor(QStringLiteral("#2A3344"));
+            text = QColor(QStringLiteral("#6B7280"));
         }
         painter.setPen(QPen(border, 1.2));
         painter.setBrush(fill);
-        painter.drawRoundedRect(rect, 6, 6);
-        painter.setPen(tested ? (user ? QColor("#FFE7B0") : QColor("#D9FFE9")) : QColor("#D5DDEA"));
+        painter.drawRoundedRect(rect, 5, 5);
         QFont font = painter.font();
-        font.setPixelSize(qMax(9, int(rect.height() * 0.32)));
+        font.setPixelSize(qMax(8, int(rect.height() * 0.28)));
         painter.setFont(font);
+        painter.setPen(text);
         painter.drawText(rect, Qt::AlignCenter, cap.spec.label);
     }
 }
@@ -312,18 +505,27 @@ int KeyboardWidget::indexById(const QString &id) const
 
 bool KeyboardWidget::markKey(const QString &id, KeyTestSource source)
 {
+    if (!isLayoutKey(id)) {
+        return false;
+    }
     const int index = indexById(id);
     if (index < 0) {
         return false;
     }
     KeyCap &cap = m_keys[index];
-    if (cap.source == KeyTestSource::AutomaticallyDetected) {
-        return false;
+    if (source == KeyTestSource::UserReported) {
+        cap.source = KeyTestSource::UserReported;
+    } else if (source == KeyTestSource::Problematic) {
+        cap.source = KeyTestSource::Problematic;
+    } else if (source == KeyTestSource::AutomaticallyDetected) {
+        if (cap.source == KeyTestSource::UserReported || cap.source == KeyTestSource::Problematic) {
+            return false;
+        }
+        if (cap.source == KeyTestSource::AutomaticallyDetected) {
+            return false;
+        }
+        cap.source = KeyTestSource::AutomaticallyDetected;
     }
-    if (cap.source == KeyTestSource::UserReported && source == KeyTestSource::UserReported) {
-        return false;
-    }
-    cap.source = source;
     emit progressChanged(progressPercent());
     updateStatus();
     update();
@@ -344,14 +546,43 @@ bool KeyboardWidget::markKeyManually(const QString &id)
     return markKey(id, KeyTestSource::UserReported);
 }
 
+bool KeyboardWidget::markKeyProblematic(const QString &id)
+{
+    return markKey(id, KeyTestSource::Problematic);
+}
+
+void KeyboardWidget::ingestPhysical(quint32 scanCode, bool extended, quint32 virtualKey, int qtKey, bool down)
+{
+    if (!down || !m_captureActive) {
+        return;
+    }
+    quint8 scan = 0;
+    bool ext = extended;
+    if (scanCode <= 0xFFu) {
+        scan = static_cast<quint8>(scanCode);
+    } else {
+        KeyboardMap::decodeScanCode(scanCode, scan, ext);
+    }
+    const quint32 token = KeyboardMap::physicalKeyToken(scan, ext);
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    if (token == m_lastAutoToken && now - m_lastAutoMs < 35) {
+        return;
+    }
+    if (handlePhysicalKey(scanCode, ext, virtualKey, qtKey)) {
+        m_lastAutoToken = token;
+        m_lastAutoMs = now;
+    }
+}
+
 void KeyboardWidget::handleQtKey(QKeyEvent *event, bool down)
 {
     if (!down || event->isAutoRepeat()) {
         return;
     }
-    const quint32 scan = event->nativeScanCode();
-    const bool extended = (scan & 0x100u) != 0;
-    handlePhysicalKey(scan, extended, event->nativeVirtualKey(), event->key());
+    quint8 scan = 0;
+    bool extended = false;
+    KeyboardMap::decodeScanCode(event->nativeScanCode(), scan, extended);
+    ingestPhysical(scan, extended, event->nativeVirtualKey(), event->key(), true);
 }
 
 void KeyboardWidget::keyPressEvent(QKeyEvent *event)
@@ -373,16 +604,16 @@ void KeyboardWidget::keyReleaseEvent(QKeyEvent *event)
 
 void KeyboardWidget::mousePressEvent(QMouseEvent *event)
 {
-    if (event->button() != Qt::LeftButton) {
-        return;
-    }
     for (const KeyCap &cap : m_keys) {
-        if (keyRect(cap).contains(event->position())) {
-            if (cap.source == KeyTestSource::None) {
-                markKeyManually(cap.spec.id);
-            }
-            return;
+        if (!keyRect(cap).contains(event->position())) {
+            continue;
         }
+        if (event->button() == Qt::RightButton) {
+            markKeyProblematic(cap.spec.id);
+        } else if (event->button() == Qt::LeftButton) {
+            markKeyManually(cap.spec.id);
+        }
+        return;
     }
     setFocus(Qt::MouseFocusReason);
 }
@@ -399,12 +630,14 @@ void KeyboardWidget::startCapture()
         qApp->installEventFilter(this);
         m_filterInstalled = true;
     }
+    KeyboardRawInput::registerDevice(window());
     grabKeyboard();
     setFocus(Qt::OtherFocusReason);
 }
 
 void KeyboardWidget::stopCapture()
 {
+    KeyboardRawInput::unregisterDevice(window());
     if (m_filterInstalled) {
         qApp->removeEventFilter(this);
         m_filterInstalled = false;
@@ -451,24 +684,12 @@ bool KeyboardWidget::event(QEvent *event)
 
 bool KeyboardWidget::eventFilter(QObject *watched, QEvent *event)
 {
+    Q_UNUSED(watched);
     if (!m_captureActive) {
         return QWidget::eventFilter(watched, event);
     }
     if (event->type() == QEvent::ShortcutOverride) {
         event->accept();
-        return true;
-    }
-    if (event->type() == QEvent::KeyPress || event->type() == QEvent::KeyRelease) {
-        auto *keyEvent = static_cast<QKeyEvent *>(event);
-        const bool down = event->type() == QEvent::KeyPress;
-        if (down) {
-            handleQtKey(keyEvent, true);
-        } else {
-            const int key = keyEvent->key();
-            if (key == Qt::Key_Print || key == Qt::Key_Pause || key == Qt::Key_Meta) {
-                handleQtKey(keyEvent, true);
-            }
-        }
         return true;
     }
     return QWidget::eventFilter(watched, event);
@@ -494,7 +715,7 @@ void KeyboardWidget::ingestWindowsMessage(void *message)
     const bool extended = (msg->lParam & (1 << 24)) != 0;
     const quint32 vk = static_cast<quint32>(msg->wParam);
     if (down || vk == VK_SNAPSHOT || vk == VK_PAUSE || vk == VK_LWIN || vk == VK_RWIN) {
-        handlePhysicalKey(scan, extended, vk, 0);
+        ingestPhysical(scan, extended, vk, 0, down || vk == VK_SNAPSHOT || vk == VK_PAUSE);
     }
 #else
     Q_UNUSED(message);
@@ -507,15 +728,26 @@ bool KeyboardWidget::nativeEvent(const QByteArray &eventType, void *message, qin
     if (m_captureActive
         && (eventType == QByteArrayLiteral("windows_generic_MSG")
             || eventType == QByteArrayLiteral("windows_dispatcher_MSG"))) {
+        quint32 scan = 0;
+        bool extended = false;
+        quint32 vk = 0;
+        bool down = false;
+        if (KeyboardRawInput::handleWindowMessage(message, scan, extended, vk, down)) {
+            ingestPhysical(scan, extended, vk, 0, down);
+            if (result != nullptr) {
+                *result = 0;
+            }
+            return false;
+        }
         const MSG *msg = static_cast<MSG *>(message);
         if (msg != nullptr
             && (msg->message == WM_KEYDOWN || msg->message == WM_SYSKEYDOWN
                 || msg->message == WM_KEYUP || msg->message == WM_SYSKEYUP)) {
             ingestWindowsMessage(message);
             if (result != nullptr) {
-                *result = 1;
+                *result = 0;
             }
-            return true;
+            return false;
         }
     }
 #else
@@ -528,19 +760,32 @@ bool KeyboardWidget::nativeEvent(const QByteArray &eventType, void *message, qin
 
 void KeyboardWidget::updateStatus()
 {
+    if (m_stats != nullptr) {
+        m_stats->setText(I18n::t("Total keys: %1 · AUTOMATIC: %2 · USER_REPORTED: %3 · NOT TESTED: %4%5")
+                             .arg(totalCount())
+                             .arg(automaticCount())
+                             .arg(userReportedCount())
+                             .arg(notTestedCount())
+                             .arg(problematicCount() > 0
+                                      ? I18n::t(" · PROBLEMATIC: %1", QString::number(problematicCount()))
+                                      : QString()));
+    }
     if (m_status == nullptr) {
         return;
     }
-    QString text = I18n::t("Main keys: %1 of %2. AUTOMATIC: %3. USER_REPORTED: %4.")
+    QString text = I18n::t("Layout: %1. Required keys: %2 of %3.%4")
+                       .arg(layoutSummary())
                        .arg(requiredTestedCount())
                        .arg(requiredCount())
-                       .arg(automaticCount())
-                       .arg(userReportedCount());
+                       .arg(problematicCount() > 0
+                                ? QLatin1Char(' ')
+                                      + I18n::t("Some keys are marked problematic (right click on the layout).")
+                                : QString());
     if (requiredComplete()) {
-        text += QLatin1Char(' ') + I18n::t("Main key check complete.");
+        text += QLatin1Char(' ') + I18n::t("Required keys for this layout are covered.");
     } else {
         text += QLatin1Char(' ') + I18n::t(
-            "If a key was pressed but did not light up, click it on the layout — that is USER_REPORTED.");
+            "Left click marks USER_REPORTED. Physical presses are AUTOMATIC. Missing keys on this layout do not fail the test.");
     }
     m_status->setText(text);
 }

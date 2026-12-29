@@ -1,3 +1,4 @@
+#include "KeyboardTests/KeyboardLayout.h"
 #include "KeyboardTests/KeyboardMap.h"
 
 #include <QCoreApplication>
@@ -68,8 +69,13 @@ void testModifiersLeftRight()
 void testNavigationAndNumpad()
 {
     expect(resolveId(0x4B, true, 0x25, Qt::Key_Left) == QStringLiteral("Left"), "arrow_left");
+    expect(resolveId(0x4B, false, 0x64, Qt::Key_4) == QStringLiteral("Num4"), "num4_not_arrow");
+    expect(resolveId(0x48, true, 0x26, Qt::Key_Up) == QStringLiteral("Up"), "arrow_up");
+    expect(resolveId(0x48, false, 0x68, Qt::Key_8) == QStringLiteral("Num8"), "num8_not_up");
     expect(resolveId(0x47, true, 0x24, Qt::Key_Home) == QStringLiteral("Home"), "home");
     expect(resolveId(0x47, false, 0x67, Qt::Key_7) == QStringLiteral("Num7"), "num7_not_home");
+    expect(resolveId(0x53, true, 0x2E, Qt::Key_Delete) == QStringLiteral("Delete"), "delete_not_num");
+    expect(resolveId(0x53, false, 0x6E, Qt::Key_Period) == QStringLiteral("NumDecimal"), "num_decimal");
     expect(resolveId(0x1C, false, 0x0D, Qt::Key_Return) == QStringLiteral("Enter"), "main_enter");
     expect(resolveId(0x1C, true, 0x0D, Qt::Key_Enter) == QStringLiteral("NumEnter"), "num_enter");
     expect(resolveId(0x52, true, 0x2D, Qt::Key_Insert) == QStringLiteral("Insert"), "insert");
@@ -106,6 +112,17 @@ void testDuplicateResolveStable()
     expect(first == second && first == QStringLiteral("KeyQ"), "repeat_same_physical_key");
 }
 
+void testLayoutPresets()
+{
+    auto opts = KeyboardLayout::optionsForFormat(KeyboardFormat::Laptop);
+    const auto visible = KeyboardLayout::visibleKeyIds(opts);
+    expect(!visible.contains(QStringLiteral("Num0")), "laptop_no_numpad");
+    expect(visible.contains(QStringLiteral("KeyQ")), "laptop_has_letters");
+
+    opts = KeyboardLayout::optionsForFormat(KeyboardFormat::FullSize100);
+    expect(KeyboardLayout::visibleKeyIds(opts).contains(QStringLiteral("Num0")), "full_has_numpad");
+}
+
 void testUserReportedLabel()
 {
     expect(keyTestSourceLabel(KeyTestSource::UserReported) == QStringLiteral("USER_REPORTED"),
@@ -126,6 +143,7 @@ int main(int argc, char **argv)
     testDigitsAndFunctionKeys();
     testModifiersLeftRight();
     testNavigationAndNumpad();
+    testLayoutPresets();
     testCatalogCompleteness();
     testDuplicateResolveStable();
     testUserReportedLabel();

@@ -4,7 +4,8 @@
 
 #include <QWidget>
 
-class QVBoxLayout;
+class QLabel;
+class QGridLayout;
 
 namespace lc {
 
@@ -18,12 +19,14 @@ public:
 
 signals:
     void backRequested();
+    void runScanRequested();
 
 private:
     void display(const HardwareSnapshot &hardware);
 
     DiagnosticEngine *m_engine = nullptr;
-    QVBoxLayout *m_content = nullptr;
+    QLabel *m_updated = nullptr;
+    QGridLayout *m_grid = nullptr;
 };
 
 } // namespace lc

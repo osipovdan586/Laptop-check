@@ -1,52 +1,94 @@
 #include "UI/widgets/StatusBadge.h"
 
+#include "i18n/I18n.h"
+
 namespace lc {
+namespace {
+
+void applyBadgeStyle(QLabel *label, const QString &text, const QString &background, const QString &color)
+{
+    label->setText(text);
+    label->setStyleSheet(QStringLiteral(
+                             "QLabel { background:%1; color:%2; border-radius:6px; padding:3px 8px; "
+                             "font-weight:700; font-size:11px; letter-spacing:0.4px; }")
+                             .arg(background, color));
+}
+
+} // namespace
 
 StatusBadge::StatusBadge(QWidget *parent)
     : QLabel(parent)
 {
     setAlignment(Qt::AlignCenter);
-    setMinimumHeight(28);
-    setStatus(HealthStatus::NotChecked);
+    setUnchecked();
+}
+
+void StatusBadge::setUnchecked()
+{
+    applyBadgeStyle(this,
+                    I18n::t("Not checked"),
+                    QStringLiteral("transparent"),
+                    QStringLiteral("#6B7280"));
+}
+
+void StatusBadge::setOkText(const QString &text)
+{
+    applyBadgeStyle(this,
+                    text,
+                    QStringLiteral("rgba(16, 185, 129, 0.16)"),
+                    QStringLiteral("#34D399"));
+}
+
+void StatusBadge::setManualGrade(ManualGrade grade)
+{
+    switch (grade) {
+    case ManualGrade::Good:
+        applyBadgeStyle(this, QStringLiteral("GOOD"),
+                        QStringLiteral("rgba(16, 185, 129, 0.16)"), QStringLiteral("#10B981"));
+        break;
+    case ManualGrade::Medium:
+        applyBadgeStyle(this, QStringLiteral("MEDIUM"),
+                        QStringLiteral("rgba(245, 158, 11, 0.16)"), QStringLiteral("#F59E0B"));
+        break;
+    case ManualGrade::Bad:
+        applyBadgeStyle(this, QStringLiteral("BAD"),
+                        QStringLiteral("rgba(239, 68, 68, 0.16)"), QStringLiteral("#EF4444"));
+        break;
+    case ManualGrade::NotTested:
+        setUnchecked();
+        break;
+    }
 }
 
 void StatusBadge::setStatus(HealthStatus status)
 {
-    QString background = QStringLiteral("#2A3140");
-    QString color = QStringLiteral("#D5DDEA");
     switch (status) {
     case HealthStatus::Good:
-        background = QStringLiteral("#163528");
-        color = QStringLiteral("#5EE0A8");
-        break;
+        setManualGrade(ManualGrade::Good);
+        return;
     case HealthStatus::Attention:
-        background = QStringLiteral("#3A2E14");
-        color = QStringLiteral("#F5C15A");
-        break;
+        setManualGrade(ManualGrade::Medium);
+        return;
     case HealthStatus::Problem:
-        background = QStringLiteral("#3A1B24");
-        color = QStringLiteral("#FF7A90");
-        break;
-    case HealthStatus::InsufficientData:
-        background = QStringLiteral("#1E2A3C");
-        color = QStringLiteral("#8CB4FF");
-        break;
-    case HealthStatus::NotChecked:
-        break;
     case HealthStatus::Error:
-        background = QStringLiteral("#3A1B24");
-        color = QStringLiteral("#FFB4C0");
-        break;
+        setManualGrade(ManualGrade::Bad);
+        return;
+    case HealthStatus::NotChecked:
+        setUnchecked();
+        return;
+    case HealthStatus::InsufficientData:
+        applyBadgeStyle(this,
+                        healthStatusLabel(status),
+                        QStringLiteral("rgba(59, 130, 246, 0.14)"),
+                        QStringLiteral("#60A5FA"));
+        return;
     case HealthStatus::ManualCheckRequired:
-        background = QStringLiteral("#2A2438");
-        color = QStringLiteral("#C9B6FF");
-        break;
+        applyBadgeStyle(this,
+                        healthStatusLabel(status),
+                        QStringLiteral("rgba(167, 139, 250, 0.16)"),
+                        QStringLiteral("#C4B5FD"));
+        return;
     }
-
-    setText(healthStatusLabel(status));
-    setStyleSheet(QStringLiteral(
-                      "QLabel { background:%1; color:%2; border-radius:10px; padding:4px 10px; font-weight:650; }")
-                      .arg(background, color));
 }
 
 } // namespace lc

@@ -410,12 +410,19 @@ void ManualPage::collectInteractiveMetrics(ManualTestResult *result)
             item.available = true;
             result->metrics << item;
         };
-        add(QStringLiteral("keys"), I18n::t("Main keys"),
+        add(QStringLiteral("layout"), I18n::t("Keyboard layout"), m_keyboard->layoutSummary());
+        add(QStringLiteral("keys"), I18n::t("Layout coverage"),
             QString::number(m_keyboard->progressPercent()), QStringLiteral("%"));
+        add(QStringLiteral("totalKeys"), I18n::t("Keys in layout"),
+            QString::number(m_keyboard->totalCount()));
         add(QStringLiteral("automatic"), QStringLiteral("AUTOMATICALLY_DETECTED"),
             QString::number(m_keyboard->automaticCount()), {}, QStringLiteral("AUTOMATICALLY_DETECTED"));
         add(QStringLiteral("userReported"), QStringLiteral("USER_REPORTED"),
             QString::number(m_keyboard->userReportedCount()), {}, QStringLiteral("USER_REPORTED"));
+        add(QStringLiteral("notTested"), I18n::t("Not tested"),
+            QString::number(m_keyboard->notTestedCount()));
+        add(QStringLiteral("problematic"), I18n::t("Problematic"),
+            QString::number(m_keyboard->problematicCount()));
         result->interactiveUsed = true;
     }
     if (m_touchpad != nullptr) {

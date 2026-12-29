@@ -17,6 +17,7 @@
 #include <QDateTime>
 #include <QGraphicsOpacityEffect>
 #include <QGuiApplication>
+#include <QHBoxLayout>
 #include <QMessageBox>
 #include <QPropertyAnimation>
 #include <QScreen>
@@ -29,7 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     setWindowTitle(QStringLiteral("LaptopCheck"));
     resize(1280, 820);
-    setMinimumSize(1024, 680);
+    setMinimumSize(1100, 700);
     if (QScreen *screen = QGuiApplication::primaryScreen()) {
         const QRect available = screen->availableGeometry();
         const QSize size(qMin(1280, available.width() - 40), qMin(820, available.height() - 40));
@@ -37,11 +38,20 @@ MainWindow::MainWindow(QWidget *parent)
         move(available.center() - QPoint(size.width() / 2, size.height() / 2));
     }
 
-    m_stack = new QStackedWidget;
-    setCentralWidget(m_stack);
+    m_root = new QStackedWidget;
+    setCentralWidget(m_root);
 
     m_welcome = new WelcomePage;
-    m_home = new HomePage;
+    auto *shell = new QWidget;
+    auto *shellLayout = new QHBoxLayout(shell);
+    shellLayout->setContentsMargins(0, 0, 0, 0);
+    shellLayout->setSpacing(0);
+    m_sidebar = new AppSidebar;
+    m_stack = new QStackedWidget;
+    shellLayout->addWidget(m_sidebar);
+    shellLayout->addWidget(m_stack, 1);
+
+    m_home = new HomePage(&m_engine, &m_history);
     m_sections = new SectionsPage(&m_engine);
     m_wizard = new WizardPage(&m_engine);
     m_info = new HardwareInfoPage(&m_engine);
@@ -51,7 +61,9 @@ MainWindow::MainWindow(QWidget *parent)
     m_manual = new ManualPage(&m_engine);
     m_components = new ComponentsPage(&m_engine);
 
-    m_stack->addWidget(m_welcome);
+    m_root->addWidget(m_welcome);
+    m_root->addWidget(shell);
+
     m_stack->addWidget(m_home);
     m_stack->addWidget(m_sections);
     m_stack->addWidget(m_wizard);
@@ -69,18 +81,11 @@ MainWindow::MainWindow(QWidget *parent)
         m_engine.refreshHardwareAsync();
     });
 
+    connect(m_sidebar, &AppSidebar::navigate, this, &MainWindow::handleSidebar);
+
     connect(m_home, &HomePage::startCheckRequested, this, [this]() {
         startAutomaticDiagnostics();
     });
-    connect(m_home, &HomePage::hardwareInfoRequested, this, [this]() {
-        m_info->refresh();
-        showPage(m_info);
-    });
-    connect(m_home, &HomePage::historyRequested, this, [this]() {
-        m_historyPage->refresh();
-        showPage(m_historyPage);
-    });
-    connect(m_home, &HomePage::settingsRequested, this, [this]() { showPage(m_settingsPage); });
     connect(m_home, &HomePage::componentsRequested, this, [this]() {
         m_components->start();
         showPage(m_components);
@@ -116,21 +121,25 @@ MainWindow::MainWindow(QWidget *parent)
     });
     connect(&m_engine, &DiagnosticEngine::moduleFinished, this, [this](const DiagnosticResult &) {
         m_sections->refresh();
+        m_home->refresh();
     });
     connect(&m_engine, &DiagnosticEngine::hardwareReady, this, [this](const HardwareSnapshot &) {
         m_info->refreshFromSession();
         m_components->refreshFromSession();
         m_sections->refresh();
+        m_home->refresh();
         refreshProfileWarning();
     });
     connect(&m_settings, &AppSettings::changed, this, [this]() {
         applyDeviceType(m_settings.deviceType());
         m_sections->refresh();
+        m_home->refresh();
         refreshProfileWarning();
     });
     connect(&m_engine, &DiagnosticEngine::scanFinished, this, [this](bool cancelled) {
         m_sections->setScanActive(false);
         m_sections->refresh();
+        m_home->refresh();
         if (cancelled || !m_engine.lastScanWasFull()) {
             return;
         }
@@ -162,7 +171,13 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(m_components, &ComponentsPage::backRequested, this, [this]() { showPage(m_home); });
     connect(m_info, &HardwareInfoPage::backRequested, this, [this]() { showPage(m_home); });
+    connect(m_info, &HardwareInfoPage::runScanRequested, this, [this]() { startAutomaticDiagnostics(); });
     connect(m_historyPage, &HistoryPage::backRequested, this, [this]() { showPage(m_home); });
+    connect(m_historyPage, &HistoryPage::newScanRequested, this, [this]() { startAutomaticDiagnostics(); });
+    connect(m_historyPage, &HistoryPage::openReportRequested, this, [this](const QString &) {
+        m_report->refresh();
+        showPage(m_report);
+    });
     connect(m_settingsPage, &SettingsPage::backRequested, this, [this]() { showPage(m_home); });
     connect(m_report, &ReportPage::backRequested, this, [this]() {
         m_sections->refresh();
@@ -194,10 +209,63 @@ MainWindow::MainWindow(QWidget *parent)
     }
 }
 
+void MainWindow::handleSidebar(AppNav nav)
+{
+    switch (nav) {
+    case AppNav::Overview:
+        m_home->refresh();
+        showPage(m_home);
+        break;
+    case AppNav::Scan:
+        m_sections->refresh();
+        showPage(m_sections);
+        break;
+    case AppNav::Specs:
+        m_info->refreshFromSession();
+        if (!m_engine.session().hardware().collected && !m_engine.isScanRunning()) {
+            m_engine.refreshHardwareAsync();
+        }
+        showPage(m_info);
+        break;
+    case AppNav::Components:
+        m_components->start();
+        showPage(m_components);
+        break;
+    case AppNav::History:
+        m_historyPage->refresh();
+        showPage(m_historyPage);
+        break;
+    case AppNav::Settings:
+        showPage(m_settingsPage);
+        break;
+    }
+}
+
+AppNav MainWindow::navForPage(QWidget *page) const
+{
+    if (page == m_home) {
+        return AppNav::Overview;
+    }
+    if (page == m_info) {
+        return AppNav::Specs;
+    }
+    if (page == m_components) {
+        return AppNav::Components;
+    }
+    if (page == m_historyPage) {
+        return AppNav::History;
+    }
+    if (page == m_settingsPage) {
+        return AppNav::Settings;
+    }
+    return AppNav::Scan;
+}
+
 void MainWindow::applyDeviceType(DeviceType type)
 {
     m_engine.setDeviceType(type);
     m_home->setDeviceType(type);
+    m_historyPage->setDeviceType(type);
 }
 
 void MainWindow::refreshProfileWarning()
@@ -216,7 +284,14 @@ void MainWindow::startAutomaticDiagnostics()
 
 void MainWindow::showPage(QWidget *page)
 {
+    if (page == m_welcome) {
+        m_root->setCurrentWidget(m_welcome);
+        fadeIn(page);
+        return;
+    }
+    m_root->setCurrentIndex(1);
     m_stack->setCurrentWidget(page);
+    m_sidebar->setActive(navForPage(page));
     fadeIn(page);
 }
 

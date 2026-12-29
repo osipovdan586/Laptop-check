@@ -12,6 +12,9 @@ class StatusBadge : public QLabel {
 public:
     explicit StatusBadge(QWidget *parent = nullptr);
     void setStatus(HealthStatus status);
+    void setManualGrade(ManualGrade grade);
+    void setUnchecked();
+    void setOkText(const QString &text);
 };
 
 } // namespace lc

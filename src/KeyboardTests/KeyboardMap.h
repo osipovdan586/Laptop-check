@@ -9,7 +9,8 @@ namespace lc {
 enum class KeyTestSource {
     None,
     AutomaticallyDetected,
-    UserReported
+    UserReported,
+    Problematic
 };
 
 inline QString keyTestSourceLabel(KeyTestSource source)
@@ -19,6 +20,8 @@ inline QString keyTestSourceLabel(KeyTestSource source)
         return QStringLiteral("AUTOMATICALLY_DETECTED");
     case KeyTestSource::UserReported:
         return QStringLiteral("USER_REPORTED");
+    case KeyTestSource::Problematic:
+        return QStringLiteral("PROBLEMATIC");
     case KeyTestSource::None:
         return QStringLiteral("NONE");
     }
@@ -39,10 +42,12 @@ struct KeyboardPhysicalKey {
 class KeyboardMap {
 public:
     static QVector<KeyboardPhysicalKey> allKeys();
+    static void decodeScanCode(quint32 nativeScanCode, quint8 &scan, bool &extended);
+    static quint32 physicalKeyToken(quint8 scan, bool extended);
     static std::optional<KeyboardPhysicalKey> resolve(quint32 scanCode,
                                                       bool extended,
-                                                      quint32 virtualKey,
-                                                      int qtKey);
+                                                      quint32 virtualKey = 0,
+                                                      int qtKey = 0);
 };
 
 } // namespace lc

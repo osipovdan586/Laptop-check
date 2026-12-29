@@ -13,12 +13,12 @@ DiagnosticGuide KeyboardTests::guide() const
     guide.whyBody = I18n::t(
         "Replacing a laptop keyboard is often expensive. Check every important key before buying.");
     guide.howSteps = {
-        I18n::t("Go to the result step — the on-screen keyboard will appear."),
+        I18n::t("Choose the keyboard layout that matches this computer (Full Size, TKL, Laptop, Custom, etc.)."),
         I18n::t("Press keys on the physical keyboard. RU or EN layout should not prevent highlighting."),
-        I18n::t("Green key — AUTOMATICALLY_DETECTED. If a press did not highlight, click the key on the diagram — that is USER_REPORTED."),
-        I18n::t("Check letters, numbers, F1–F12, left and right modifiers, arrows, and navigation."),
-        I18n::t("Press the numpad, Win, Print Screen, and Pause if present. Missing keys on a laptop are not a fault."),
-        I18n::t("Press \"Finish check\" when done. An unchecked key is not considered working.")
+        I18n::t("Green — automatic detection. Blue — USER_REPORTED (left click on a key). Red — problematic (right click)."),
+        I18n::t("Check letters, numbers, F1–F12, left and right modifiers, arrows, and navigation for your layout."),
+        I18n::t("Keys not on the selected layout are not required. Numpad only counts when that layout includes it."),
+        I18n::t("Press \"Finish check\" when done. Large untested areas mean the keyboard cannot be rated GOOD.")
     };
     guide.criteria = {
         {I18n::t("Main keys respond"), I18n::t("Good interactive check result."), HealthStatus::Good},
@@ -57,18 +57,24 @@ DiagnosticResult KeyboardTests::analyze(const DiagnosticSnapshot &snapshot) cons
     const auto progress = findMetric(snapshot, QStringLiteral("progress"));
     const auto complete = findMetric(snapshot, QStringLiteral("complete"));
     const auto userReported = findMetric(snapshot, QStringLiteral("userReported"));
+    const auto problematic = findMetric(snapshot, QStringLiteral("problematic"));
+    const auto notTested = findMetric(snapshot, QStringLiteral("notTested"));
     const int percent = progress ? progress->value.toInt() : 0;
     const bool requiredDone = complete && (complete->value.compare(I18n::t("Yes"), Qt::CaseInsensitive) == 0
                                            || complete->value.compare(QStringLiteral("Yes"), Qt::CaseInsensitive) == 0
                                            || complete->value == QStringLiteral("Да"));
     const int manualMarks = userReported ? userReported->value.toInt() : 0;
+    const int badKeys = problematic ? problematic->value.toInt() : 0;
+    const int untested = notTested ? notTested->value.toInt() : 0;
     const QString notes = snapshot.userNotes.toLower() + snapshot.manualSummary.toLower();
 
-    if (notes.contains(QStringLiteral("не работ")) || notes.contains(QStringLiteral("залип"))
+    if (badKeys > 0 || notes.contains(QStringLiteral("не работ")) || notes.contains(QStringLiteral("залип"))
         || notes.contains(QStringLiteral("не нажим"))) {
         return makeResult(HealthStatus::Problem,
                           I18n::t("Keyboard issues noted"),
-                          I18n::t("Notes mention keys that do not work or stick."),
+                          badKeys > 0
+                              ? I18n::t("%1 key(s) marked problematic during the interactive test.").arg(badKeys)
+                              : I18n::t("Notes mention keys that do not work or stick."),
                           snapshot);
     }
 
@@ -76,12 +82,14 @@ DiagnosticResult KeyboardTests::analyze(const DiagnosticSnapshot &snapshot) cons
     if (manualMarks > 0) {
         extra = I18n::t(" Some keys were marked manually (USER_REPORTED), not AUTOMATICALLY_DETECTED.");
     }
+    if (untested > 0) {
+        extra += I18n::t(" %1 keys on this layout were not tested.").arg(untested);
+    }
 
-    if (requiredDone || percent >= 90) {
+    if ((requiredDone || percent >= 92) && untested <= 2 && badKeys == 0) {
         auto result = makeResult(HealthStatus::Good,
                                  I18n::t("Main keys responded"),
-                                 I18n::t("Checked %1% of main keys. Numpad and system keys missing on this model are not faults.")
-                                     .arg(percent)
+                                 I18n::t("Checked %1% of required keys for the selected layout.").arg(percent)
                                      + extra,
                                  snapshot);
         result.recommendations << I18n::t("Windows may intercept Win, Print Screen, and Pause. If present, test them separately or mark manually.");
@@ -90,7 +98,9 @@ DiagnosticResult KeyboardTests::analyze(const DiagnosticSnapshot &snapshot) cons
     if (percent >= 50) {
         return makeResult(HealthStatus::Attention,
                           I18n::t("Keyboard checked partially"),
-                          I18n::t("Checked %1% of main keys. Unchecked keys are not considered working.").arg(percent) + extra,
+                          I18n::t("Checked %1% of required keys for this layout. Untested keys are not considered working.")
+                              .arg(percent)
+                              + extra,
                           snapshot);
     }
     return makeResult(HealthStatus::InsufficientData,

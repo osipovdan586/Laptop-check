@@ -3,6 +3,7 @@
 #include "DiagnosticEngine/DiagnosticEngine.h"
 #include "Settings/AppSettings.h"
 #include "TestHistory/TestHistory.h"
+#include "UI/widgets/AppSidebar.h"
 
 #include <QMainWindow>
 
@@ -36,12 +37,16 @@ private:
     void startAutomaticDiagnostics();
     void applyDeviceType(DeviceType type);
     void refreshProfileWarning();
+    void handleSidebar(AppNav nav);
+    AppNav navForPage(QWidget *page) const;
 
     DiagnosticEngine m_engine;
     AppSettings m_settings;
     TestHistory m_history;
 
+    QStackedWidget *m_root = nullptr;
     QStackedWidget *m_stack = nullptr;
+    AppSidebar *m_sidebar = nullptr;
     HomePage *m_home = nullptr;
     SectionsPage *m_sections = nullptr;
     WizardPage *m_wizard = nullptr;

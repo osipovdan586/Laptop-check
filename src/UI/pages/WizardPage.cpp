@@ -214,17 +214,24 @@ void WizardPage::fillInteractiveMetrics()
             item.available = true;
             m_snapshot.metrics << item;
         };
-        setMetric(QStringLiteral("progress"), I18n::t("Main keys"),
+        setMetric(QStringLiteral("layout"), I18n::t("Keyboard layout"), m_keyboard->layoutSummary());
+        setMetric(QStringLiteral("progress"), I18n::t("Layout coverage"),
                   QString::number(m_keyboard->progressPercent()), QStringLiteral("%"));
         setMetric(QStringLiteral("required"), I18n::t("Required keys tested"),
                   QStringLiteral("%1/%2").arg(m_keyboard->requiredTestedCount()).arg(m_keyboard->requiredCount()));
+        setMetric(QStringLiteral("totalKeys"), I18n::t("Keys in layout"),
+                  QString::number(m_keyboard->totalCount()));
         setMetric(QStringLiteral("automatic"), QStringLiteral("AUTOMATICALLY_DETECTED"),
                   QString::number(m_keyboard->automaticCount()), {},
                   QStringLiteral("AUTOMATICALLY_DETECTED"));
         setMetric(QStringLiteral("userReported"), QStringLiteral("USER_REPORTED"),
                   QString::number(m_keyboard->userReportedCount()), {},
                   QStringLiteral("USER_REPORTED"));
-        setMetric(QStringLiteral("complete"), I18n::t("Main keys complete"),
+        setMetric(QStringLiteral("notTested"), I18n::t("Not tested"),
+                  QString::number(m_keyboard->notTestedCount()));
+        setMetric(QStringLiteral("problematic"), I18n::t("Problematic"),
+                  QString::number(m_keyboard->problematicCount()));
+        setMetric(QStringLiteral("complete"), I18n::t("Layout requirements met"),
                   yesNo(m_keyboard->requiredComplete()));
         m_snapshot.mode = CollectionMode::Interactive;
     }
